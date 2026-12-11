@@ -1,0 +1,6 @@
+# Arquivos que nao vao para o GitHub
+# O CSV bruto do Tesouro tem o historico desde 2002 (~15 MB) e e
+# baixado de novo a cada execucao do script. O site so precisa do
+# resumo em data/data.json (58 titulos do pregao mais recente).
+data/tesouro.csv
+__pycache__/
