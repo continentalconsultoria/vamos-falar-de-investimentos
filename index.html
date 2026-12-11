@@ -1,49 +1,53 @@
+<!-- Identidade VFI: azul-marinho #0A2540 + verde-água #14B8A6 + branco; fonte Exo (Google Fonts). Hex inferidos a partir das versões da marca — a pasta Versões da Marca VFI não informa hex/RGB nem manual de marca. -->
 <!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='30' r='26' fill='%2314B8A6'/%3E%3Crect x='27' y='13' width='9' height='9' rx='2' fill='white'/%3E%3Crect x='27' y='26' width='6' height='19' rx='2' fill='white'/%3E%3C/svg%3E">
 <title>Vamos Falar de Investimentos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650;8..60,800&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <style>
 :root{
-  --bg:#f4f1f6; --surface:#ffffff; --surface2:#efe9f3; --ink:#241430; --muted:#6d5f7c;
-  --line:#ddd2e6; --plum:#3d1454; --plum2:#2a0d3d; --turq:#0e9594; --turq-soft:#dff3f2;
+  --bg:#eef5f6; --surface:#ffffff; --surface2:#e2eef0; --ink:#0a2540; --muted:#54708a;
+  --line:#d3e2e8; --plum:#0a2540; --plum2:#061a2e; --navy:#0a2540; --navy2:#061a2e; --turq:#14b8a6; --aqua:#14b8a6; --turq-soft:#d9f2ee;
   --gold:#c99a2e; --up:#0e7c4a; --down:#c0392b; --radius:14px;
-  --shadow:0 1px 3px rgba(42,13,61,.08),0 8px 24px rgba(42,13,61,.06);
+  --shadow:0 1px 3px rgba(10,37,64,.08),0 8px 24px rgba(10,37,64,.06);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#170c22;--surface:#221233;--surface2:#2c1842;--ink:#f2ecf8;--muted:#b7a6cc;
-  --line:#3d2757;--turq:#2ec4c2;--turq-soft:#123c3d;--up:#3ecf8e;--down:#ff7a6b;
+  :root{--bg:#061a2e;--surface:#0a2540;--surface2:#123a5c;--ink:#eef5f6;--muted:#a9c2d4;
+  --line:#1d4258;--turq:#2dd4bf;--turq-soft:#0b3d3a;--up:#3ecf8e;--down:#ff7a6b;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Exo,system-ui,sans-serif;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
-h1,h2,h3,.serif{font-family:"Source Serif 4",Georgia,serif}
-header{background:linear-gradient(135deg,var(--plum2),var(--plum) 60%,#57206e);color:#fff;
+h1,h2,h3,.serif{font-family:"Exo",system-ui,sans-serif}
+header{background:linear-gradient(135deg,#061a2e,#0a2540 60%,#0b5e55);color:#fff;
   padding:26px 20px 0;}
 .head-in{max-width:1180px;margin:0 auto}
-.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.brand .vfi{font-family:"Source Serif 4",serif;font-weight:800;font-size:clamp(26px,4.5vw,40px);letter-spacing:.01em}
-.brand .vfi em{color:#2ec4c2;font-style:normal}
-.brand .sub{color:#d9c8ec;font-size:14px;max-width:520px;line-height:1.45}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:56px;height:56px;flex:0 0 auto}
+.wordmark{font-family:Exo,system-ui,sans-serif;font-style:italic;font-weight:800;color:var(--ink)}
+.wordmark span{color:var(--turq)}
+.brand .vfi{font-family:Exo,system-ui,sans-serif;font-style:italic;font-weight:800;font-size:clamp(26px,4.5vw,40px);letter-spacing:.01em}
+.brand .vfi em{color:#2dd4bf;font-style:italic}
+.brand .sub{color:#c7d8e2;font-size:14px;max-width:520px;line-height:1.45}
 .head-meta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
 .head-meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
   padding:6px 12px;border-radius:999px;font-size:13px}
-.head-meta b{color:#2ec4c2}
+.head-meta b{color:#5eead4}
 nav{max-width:1180px;margin:0 auto;display:flex;gap:4px;flex-wrap:wrap}
-nav button{background:transparent;border:0;color:#d9c8ec;padding:12px 14px;font-weight:600;font-size:14.5px;
+nav button{background:transparent;border:0;color:#bfd3de;padding:12px 14px;font-weight:600;font-size:14.5px;
   border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
 nav button:hover{color:#fff}
-nav button.on{color:#fff;border-bottom-color:#2ec4c2}
+nav button.on{color:#fff;border-bottom-color:#2dd4bf}
 main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
 section.tool{display:none}
 section.tool.on{display:block}
@@ -60,13 +64,13 @@ section.tool.on{display:block}
   padding:18px;box-shadow:var(--shadow)}
 .card h3{margin:0 0 12px;font-size:19px}
 .kpi .lbl{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.kpi .val{font-family:"Source Serif 4",serif;font-size:clamp(19px,3vw,32px);font-weight:800;margin:6px 0 2px;white-space:nowrap}
+.kpi .val{font-family:"Exo",system-ui,sans-serif;font-size:clamp(19px,3vw,32px);font-weight:800;margin:6px 0 2px;white-space:nowrap}
 .kpi .ref{font-size:13px;color:var(--muted)}
 .up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}
 .bar-row{display:grid;grid-template-columns:110px 1fr 74px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
 .bar-track{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden}
 .bar-fill{height:100%;background:var(--turq);border-radius:99px;transition:width .35s}
-.bar-fill.plum{background:var(--plum)} @media(prefers-color-scheme:dark){.bar-fill.plum{background:#a86fd6}}
+.bar-fill.plum{background:var(--plum)} @media(prefers-color-scheme:dark){.bar-fill.plum{background:#7fb3d5}}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;color:var(--muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase;
   padding:8px 8px;border-bottom:2px solid var(--line)}
@@ -79,19 +83,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--turq);outline-of
 td input{padding:7px 8px;min-height:36px}
 label.f{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:12px}
 label.f input,label.f select{margin-top:5px;color:var(--ink)}
-.btn{background:var(--plum);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;min-height:44px}
-.btn:hover{background:#57206e}
+.btn{background:#0a2540;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;min-height:44px}
+.btn:hover{background:#123a5c}
 .btn.turq{background:var(--turq)} .btn.turq:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.sm{padding:7px 12px;min-height:36px;font-size:13.5px}
 .row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .note{font-size:13px;color:var(--muted);line-height:1.55}
 .verdict{border-radius:12px;padding:16px 18px;background:var(--turq-soft);line-height:1.55}
-.verdict b{font-family:"Source Serif 4",serif;font-size:19px}
+.verdict b{font-family:"Exo",system-ui,sans-serif;font-size:19px}
 .metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
 .metric{background:var(--surface2);border-radius:11px;padding:12px}
 .metric .l{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.metric .v{font-size:21px;font-weight:800;margin-top:4px;font-family:"Source Serif 4",serif}
+.metric .v{font-size:21px;font-weight:800;margin-top:4px;font-family:"Exo",system-ui,sans-serif}
 svg.chart{width:100%;height:auto;display:block}
 .del{background:none;border:0;color:var(--down);font-size:18px;min-width:36px;min-height:36px}
 input[type=range]{width:100%;accent-color:var(--turq);min-height:36px;margin:0;display:block}
@@ -106,16 +110,18 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 50px;color:var(--muted);fon
 <header>
   <div class="head-in">
     <div class="brand">
-      <div class="vfi">Vamos Falar de <em>Investimentos</em></div>
+      <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Logo VFI - balão de fala com a letra i"><path d="M32 3C16.5 3 4.5 14.5 4.5 28.5c0 7.6 3.6 14.4 9.2 18.9L10 58l11.5-6.2c3.2.9 6.8 1.4 10.5 1.4 15.5 0 27.5-11.5 27.5-25.5S47.5 3 32 3z" fill="#14B8A6"/><rect x="27.5" y="13" width="9" height="9" rx="2.5" fill="#fff"/><rect x="27.5" y="26" width="13" height="5.5" rx="2" fill="#fff"/><rect x="27.5" y="26" width="6.5" height="19" rx="2" fill="#fff"/></svg>
+      <div class="vfi">Vamos falar de <em>Investimentos</em></div>
       <div class="sub">Painel de mercado e ferramentas de análise para acompanhar juros, bolsa, carteiras e renda fixa em um só lugar.</div>
     </div>
     <div class="head-meta" id="headMeta"></div>
   </div>
   <nav id="mainNav" aria-label="Ferramentas"></nav>
 </header>
-<div class="vfi-links" style="max-width:1180px;margin:0 auto;padding:10px 20px 0;font-size:13.5px;color:#d9c8ec"><a href="fontes.html" style="color:#2ec4c2">Fontes de dados oficiais</a> &middot; <a href="data/data.json" style="color:#2ec4c2">Dados brutos (data.json)</a> &middot; <span id="vfiUpdateBar" style="display:inline-block;background:rgba(255,255,255,.1);border-radius:8px;padding:2px 8px;color:#fff"></span></div>
+<div class="vfi-links" style="max-width:1180px;margin:0 auto;padding:10px 20px 0;font-size:13.5px;color:#c7d8e2"><a href="fontes.html" style="color:#5eead4">Fontes de dados oficiais</a> &middot; <a href="data/data.json" style="color:#5eead4">Dados brutos (data.json)</a> &middot; <span id="vfiUpdateBar" style="display:inline-block;background:rgba(255,255,255,.1);border-radius:8px;padding:2px 8px;color:#fff"></span></div>
 <main id="app"></main>
 <footer>
+  <p><span class="wordmark">Vamos falar de <span>Investimentos</span></span> &middot; vamosfalardeinvestimentos.com</p>
   <p><strong>Fontes do retrato de mercado:</strong> Banco Central do Brasil (SGS) para Selic, CDI, IPCA e PTAX; Yahoo Finance para Ibovespa, S&amp;P 500, dólar, ouro e petróleo Brent — valores consultados em 11/12/2026, por volta das 10h38 (horário de Brasília). Retornos em moeda local, sem dividendos.</p>
   <p>As calculadoras usam os valores que você informa e premissas exibidas em cada ferramenta. Conteúdo educacional: não é recomendação de investimento. Rentabilidade passada não garante rentabilidade futura.</p>
 </footer>
@@ -886,7 +892,7 @@ function secHead(title, desc){
   }
   function setBar(msg, warn){
     var bar = document.getElementById("vfiUpdateBar");
-    if (bar) { bar.textContent = msg; bar.style.background = warn ? "#fdf3dc" : "#dff3f2"; bar.style.color = "#241430"; }
+    if (bar) { bar.textContent = msg; bar.style.background = warn ? "#fdf3dc" : "#d9f2ee"; bar.style.color = "#0a2540"; }
   }
   function fetchedLabel(iso){
     try { var d = new Date(iso); return d.toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit"}); }
