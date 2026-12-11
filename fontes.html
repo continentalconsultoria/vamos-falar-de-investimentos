@@ -1,50 +1,54 @@
+<!-- Identidade VFI: azul-marinho #0A2540 + verde-água #14B8A6 + branco; fonte Exo (Google Fonts). Hex inferidos a partir das versões da marca — a pasta Versões da Marca VFI não informa hex/RGB nem manual de marca. -->
 <!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='30' r='26' fill='%2314B8A6'/%3E%3Crect x='27' y='13' width='9' height='9' rx='2' fill='white'/%3E%3Crect x='27' y='26' width='6' height='19' rx='2' fill='white'/%3E%3C/svg%3E">
 <title>VFI — Fontes de Dados Oficiais</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f1f6; --surface:#ffffff; --surface2:#efe9f2; --ink:#241423; --muted:#6b5a6d;
-  --plum:#4a154b; --plum2:#6d1f63; --turq:#0e9a8b; --turq-soft:#dff5f1;
-  --line:#ddd0de; --amber:#9a6206; --amber-bg:#fdf3dc; --red:#9b2c2c; --red-bg:#fdecec;
+  --bg:#eef5f6; --surface:#ffffff; --surface2:#e2eef0; --ink:#0a2540; --muted:#54708a;
+  --plum:#0a2540; --plum2:#0b5e55; --navy:#0a2540; --turq:#14b8a6; --aqua:#14b8a6; --turq-soft:#d9f2ee;
+  --line:#d3e2e8; --amber:#9a6206; --amber-bg:#fdf3dc; --red:#9b2c2c; --red-bg:#fdecec;
   --green:#0b6e4f; --green-bg:#e2f4ec; --blue-bg:#e6eefc; --blue:#2456a6;
-  --shadow:0 10px 30px rgba(74,21,75,.10);
+  --shadow:0 10px 30px rgba(10,37,64,.10);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#171017;--surface:#221722;--surface2:#2b1d2c;--ink:#f3eaf3;--muted:#c3aec2;--plum:#d8a7d8;--plum2:#e8c4e8;--turq:#2dd4bf;--turq-soft:#123b36;--line:#463046;--amber:#f2c14e;--amber-bg:#3a2d10;--red:#f3a3a3;--red-bg:#3d1a1a;--green:#7ee2b8;--green-bg:#123528;--blue-bg:#1c2c4a;--blue:#a9c6f5;--shadow:0 10px 30px rgba(0,0,0,.35)}
+  :root{--bg:#061a2e;--surface:#0a2540;--surface2:#123a5c;--ink:#eef5f6;--muted:#a9c2d4;--plum:#8fd8cf;--plum2:#5eead4;--turq:#2dd4bf;--turq-soft:#0b3d3a;--line:#1d4258;--amber:#f2c14e;--amber-bg:#3a2d10;--red:#f3a3a3;--red-bg:#3d1a1a;--green:#7ee2b8;--green-bg:#123528;--blue-bg:#1c2c4a;--blue:#a9c6f5;--shadow:0 10px 30px rgba(0,0,0,.35)}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Exo",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 a{color:var(--turq);text-underline-offset:3px;overflow-wrap:anywhere}
 button,input,select{min-height:40px;font:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px 72px}
-.hero{background:linear-gradient(135deg,#38103c 0%,#4a154b 55%,#0b5e55 130%);color:#fff;margin:0 0 28px}
+.hero{background:linear-gradient(135deg,#061a2e 0%,#0a2540 55%,#0b5e55 130%);color:#fff;margin:0 0 28px}
+.logo{width:48px;height:48px;vertical-align:middle;margin-right:10px}
+.wordmark{font-family:Exo,system-ui,sans-serif;font-style:italic;font-weight:800;color:var(--ink)}
+.wordmark span{color:var(--turq)}
 .hero-in{max-width:1180px;margin:0 auto;padding:44px 20px 36px}
-.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8ef0df;font-weight:700}
-h1{font-family:"Libre Baskerville",Georgia,serif;font-size:clamp(32px,5.4vw,56px);line-height:1.08;margin:12px 0 14px;font-weight:700;max-width:900px}
-.lede{font-size:clamp(16px,2vw,20px);color:#f0e2f0;max-width:880px;margin:0}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#5eead4;font-weight:700}
+h1{font-family:"Exo",system-ui,sans-serif;font-size:clamp(32px,5.4vw,56px);line-height:1.08;margin:12px 0 14px;font-weight:700;max-width:900px}
+.lede{font-size:clamp(16px,2vw,20px);color:#d6e4ec;max-width:880px;margin:0}
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .pill{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;font-size:13px;color:#fff;background:rgba(255,255,255,.08)}
 nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
 nav.toc a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
 nav.toc a:hover{border-color:var(--turq)}
 section{margin:40px 0}
-h2{font-family:"Libre Baskerville",Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin:0 0 8px;color:var(--plum)}
+h2{font-family:"Exo",system-ui,sans-serif;font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin:0 0 8px;color:var(--plum)}
 h3{font-size:18px;margin:0 0 6px}
 .sub{color:var(--muted);max-width:860px;margin:0 0 18px}
 .grid{display:grid;gap:16px}
 .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
 .card p{margin:6px 0;color:var(--muted)}
-.big{font-family:"Libre Baskerville",serif;font-size:34px;color:var(--plum);line-height:1}
+.big{font-family:"Exo",system-ui,sans-serif;font-size:34px;color:var(--plum);line-height:1}
 .verdict{border-left:6px solid var(--turq);background:var(--surface);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
 .verdict p{margin:8px 0}
 .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 10px;vertical-align:middle}
@@ -58,7 +62,7 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vert
 th{background:var(--surface2);color:var(--plum)}
 tr:last-child td{border-bottom:none}
 code,.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;overflow-wrap:anywhere}
-.codeblock{background:#1d1020;color:#f3e8f3;border-radius:12px;padding:14px 16px;margin:10px 0;overflow-wrap:anywhere}
+.codeblock{background:#061a2e;color:#eef5f6;border-radius:12px;padding:14px 16px;margin:10px 0;overflow-wrap:anywhere}
 .codeblock code{color:#a7f3e8}
 .copybtn{margin-top:8px;background:var(--plum);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
 @media (prefers-color-scheme:dark){.copybtn{background:#5b2a5e}}
@@ -74,7 +78,7 @@ code,.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;overflow-wrap:an
 .src summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center;color:var(--plum)}
 .count{color:var(--muted);font-weight:600}
 .archbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.arch-detail h3{font-family:"Libre Baskerville",serif;font-size:24px;color:var(--plum)}
+.arch-detail h3{font-family:"Exo",system-ui,sans-serif;font-size:24px;color:var(--plum)}
 .kv{display:grid;grid-template-columns:180px 1fr;gap:8px 16px;margin-top:12px}
 .kv dt{font-weight:800;color:var(--plum)} .kv dd{margin:0;color:var(--muted)}
 .ptax{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
@@ -104,6 +108,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 <body>
 <div style="max-width:1180px;margin:0 auto;padding:14px 20px 0;font-size:14px"><a href="index.html">&larr; Portal VFI</a> &middot; <a href="data/data.json">Dados brutos (data.json)</a> &middot; <span>Atualizado 1x ao dia pelo GitHub Actions &mdash; ver README.md</span></div>
 <header class="hero"><div class="hero-in">
+  <div><span class="logo-wrap"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Logo VFI - balão de fala com a letra i"><path d="M32 3C16.5 3 4.5 14.5 4.5 28.5c0 7.6 3.6 14.4 9.2 18.9L10 58l11.5-6.2c3.2.9 6.8 1.4 10.5 1.4 15.5 0 27.5-11.5 27.5-25.5S47.5 3 32 3z" fill="#14B8A6"/><rect x="27.5" y="13" width="9" height="9" rx="2.5" fill="#fff"/><rect x="27.5" y="26" width="13" height="5.5" rx="2" fill="#fff"/><rect x="27.5" y="26" width="6.5" height="19" rx="2" fill="#fff"/></svg></span><span class="wordmark" style="color:#fff;font-size:20px">Vamos falar de <span>Investimentos</span></span></div>
   <div class="eyebrow">VFI · Vamos Falar de Investimentos</div>
   <h1>Fontes de dados oficiais, gratuitas e sem manipulação</h1>
   <p class="lede">Análise completa de onde cada página do setor pega os dados — e de quais acessos o VFI pode usar direto da fonte primária para se tornar, ele mesmo, referência de busca.</p>
@@ -242,6 +247,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 </section>
 
 <footer>
+  <p><span class="wordmark">Vamos falar de <span>Investimentos</span></span> &middot; vamosfalardeinvestimentos.com</p>
   <p><strong>Como citar esta análise:</strong> VFI — Vamos Falar de Investimentos, análise de fontes de dados verificada na web em 11/12/2026. Valores “ao vivo” são os devolvidos pelos endpoints oficiais nesse dia; preços de planos são os publicados nas páginas citadas em dez/2026 e mudam.</p>
   <p>Fontes primárias citadas: <a href="https://dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic/resource/b73edc07-bbac-430c-a2cb-b1639e605fa8">BCB Dados Abertos</a> · <a href="https://dados.cvm.gov.br/dataset/fi-cad">CVM fi-cad</a> · <a href="https://www.tesourotransparente.gov.br/temas/divida-publica-federal/tesouro-direto">Tesouro Transparente</a> · <a href="https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/">B3 COTAHIST</a> · <a href="https://www.portaldefinancas.com/metodologia">Portal de Finanças — metodologia</a> · <a href="https://brapi.dev/pricing">brapi — preços</a> · <a href="https://usebolsai.com/">bolsai</a> · <a href="https://feed.anbima.com.br/anbima-feed/">ANBIMA Feed</a></p>
 </footer>
