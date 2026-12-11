@@ -1,6 +1,6 @@
 {
   "portal": "VFI - Vamos Falar de Investimentos",
-  "fetchedAt": "2026-12-11T13:25:55.737633-03:00",
+  "fetchedAt": "2026-12-11T13:42:44.066303-03:00",
   "dataReferencia": "11/12/2026",
   "geradoPor": "scripts/fetch_data.py (GitHub Actions, 1x ao dia)",
   "licencas": "BCB, CVM e Tesouro: ODbL (atribuicao + share-alike para base derivada). Yahoo Finance: apenas fallback, sem API oficial.",
@@ -889,8 +889,8 @@
     "^BVSP": {
       "nome": "Ibovespa",
       "unidade": "pts",
-      "valor": 165772.5,
-      "variacaoDiaPct": -2.65,
+      "valor": 165926.45,
+      "variacaoDiaPct": -2.56,
       "fechamentoAnterior": 170285.0,
       "dataReferencia": "11/12/2026",
       "produtor": "Yahoo Finance (chart API)",
@@ -900,8 +900,8 @@
     "BRL=X": {
       "nome": "Dolar (USD/BRL)",
       "unidade": "R$",
-      "valor": 5.7295,
-      "variacaoDiaPct": 0.51,
+      "valor": 5.7237,
+      "variacaoDiaPct": 0.41,
       "fechamentoAnterior": 5.7006,
       "dataReferencia": "11/12/2026",
       "produtor": "Yahoo Finance (chart API)",
@@ -911,8 +911,8 @@
     "^GSPC": {
       "nome": "S&P 500",
       "unidade": "pts",
-      "valor": 7109.74,
-      "variacaoDiaPct": -2.57,
+      "valor": 7104.11,
+      "variacaoDiaPct": -2.64,
       "fechamentoAnterior": 7297.07,
       "dataReferencia": "11/12/2026",
       "produtor": "Yahoo Finance (chart API)",
@@ -922,8 +922,8 @@
     "GC=F": {
       "nome": "Ouro",
       "unidade": "US$/oz",
-      "valor": 3729.8,
-      "variacaoDiaPct": -1.45,
+      "valor": 3738.7,
+      "variacaoDiaPct": -1.22,
       "fechamentoAnterior": 3784.8,
       "dataReferencia": "11/12/2026",
       "produtor": "Yahoo Finance (chart API)",
@@ -933,8 +933,8 @@
     "BZ=F": {
       "nome": "Petroleo Brent",
       "unidade": "US$/bbl",
-      "valor": 83.07,
-      "variacaoDiaPct": -7.59,
+      "valor": 83.28,
+      "variacaoDiaPct": -7.35,
       "fechamentoAnterior": 89.89,
       "dataReferencia": "11/12/2026",
       "produtor": "Yahoo Finance (chart API)",
