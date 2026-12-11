@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Vamos Falar de Investimentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650;8..60,800&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+:root{
+  --bg:#f4f1f6; --surface:#ffffff; --surface2:#efe9f3; --ink:#241430; --muted:#6d5f7c;
+  --line:#ddd2e6; --plum:#3d1454; --plum2:#2a0d3d; --turq:#0e9594; --turq-soft:#dff3f2;
+  --gold:#c99a2e; --up:#0e7c4a; --down:#c0392b; --radius:14px;
+  --shadow:0 1px 3px rgba(42,13,61,.08),0 8px 24px rgba(42,13,61,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#170c22;--surface:#221233;--surface2:#2c1842;--ink:#f2ecf8;--muted:#b7a6cc;
+  --line:#3d2757;--turq:#2ec4c2;--turq-soft:#123c3d;--up:#3ecf8e;--down:#ff7a6b;
+  --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,.serif{font-family:"Source Serif 4",Georgia,serif}
+header{background:linear-gradient(135deg,var(--plum2),var(--plum) 60%,#57206e);color:#fff;
+  padding:26px 20px 0;}
+.head-in{max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand .vfi{font-family:"Source Serif 4",serif;font-weight:800;font-size:clamp(26px,4.5vw,40px);letter-spacing:.01em}
+.brand .vfi em{color:#2ec4c2;font-style:normal}
+.brand .sub{color:#d9c8ec;font-size:14px;max-width:520px;line-height:1.45}
+.head-meta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+.head-meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  padding:6px 12px;border-radius:999px;font-size:13px}
+.head-meta b{color:#2ec4c2}
+nav{max-width:1180px;margin:0 auto;display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;border:0;color:#d9c8ec;padding:12px 14px;font-weight:600;font-size:14.5px;
+  border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
+nav button:hover{color:#fff}
+nav button.on{color:#fff;border-bottom-color:#2ec4c2}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+section.tool{display:none}
+section.tool.on{display:block}
+.sec-head{margin:4px 0 18px}
+.sec-head h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 6px;font-weight:800}
+.sec-head p{margin:0;color:var(--muted);max-width:760px;line-height:1.55}
+.grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+.g4{grid-template-columns:repeat(4,1fr)} .g5{grid-template-columns:repeat(5,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g4,.g5{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+@media(max-width:520px){.g3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;font-size:19px}
+.kpi .lbl{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi .val{font-family:"Source Serif 4",serif;font-size:clamp(19px,3vw,32px);font-weight:800;margin:6px 0 2px;white-space:nowrap}
+.kpi .ref{font-size:13px;color:var(--muted)}
+.up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}
+.bar-row{display:grid;grid-template-columns:110px 1fr 74px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bar-track{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:var(--turq);border-radius:99px;transition:width .35s}
+.bar-fill.plum{background:var(--plum)} @media(prefers-color-scheme:dark){.bar-fill.plum{background:#a86fd6}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+  padding:8px 8px;border-bottom:2px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right}
+.tbl-wrap{overflow-x:auto}
+input[type=text],input[type=number],select,textarea{background:var(--surface);border:1px solid var(--line);
+  border-radius:9px;padding:9px 10px;min-height:40px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--turq);outline-offset:1px}
+td input{padding:7px 8px;min-height:36px}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:12px}
+label.f input,label.f select{margin-top:5px;color:var(--ink)}
+.btn{background:var(--plum);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;min-height:44px}
+.btn:hover{background:#57206e}
+.btn.turq{background:var(--turq)} .btn.turq:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:7px 12px;min-height:36px;font-size:13.5px}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.note{font-size:13px;color:var(--muted);line-height:1.55}
+.verdict{border-radius:12px;padding:16px 18px;background:var(--turq-soft);line-height:1.55}
+.verdict b{font-family:"Source Serif 4",serif;font-size:19px}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.metric{background:var(--surface2);border-radius:11px;padding:12px}
+.metric .l{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.metric .v{font-size:21px;font-weight:800;margin-top:4px;font-family:"Source Serif 4",serif}
+svg.chart{width:100%;height:auto;display:block}
+.del{background:none;border:0;color:var(--down);font-size:18px;min-width:36px;min-height:36px}
+input[type=range]{width:100%;accent-color:var(--turq);min-height:36px;margin:0;display:block}
+input[type=file]{padding:10px;border:1px dashed var(--line);border-radius:10px;width:100%;background:var(--surface2)}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 50px;color:var(--muted);font-size:13px;line-height:1.6}
+.tag{display:inline-block;background:var(--turq-soft);color:var(--turq);font-weight:700;font-size:12px;
+  padding:3px 9px;border-radius:99px}
+@media(prefers-color-scheme:dark){.tag{color:#2ec4c2}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <div class="vfi">Vamos Falar de <em>Investimentos</em></div>
+      <div class="sub">Painel de mercado e ferramentas de análise para acompanhar juros, bolsa, carteiras e renda fixa em um só lugar.</div>
+    </div>
+    <div class="head-meta" id="headMeta"></div>
+  </div>
+  <nav id="mainNav" aria-label="Ferramentas"></nav>
+</header>
+<div class="vfi-links" style="max-width:1180px;margin:0 auto;padding:10px 20px 0;font-size:13.5px;color:#d9c8ec"><a href="fontes.html" style="color:#2ec4c2">Fontes de dados oficiais</a> &middot; <a href="data/data.json" style="color:#2ec4c2">Dados brutos (data.json)</a> &middot; <span id="vfiUpdateBar" style="display:inline-block;background:rgba(255,255,255,.1);border-radius:8px;padding:2px 8px;color:#fff"></span></div>
+<main id="app"></main>
+<footer>
+  <p><strong>Fontes do retrato de mercado:</strong> Banco Central do Brasil (SGS) para Selic, CDI, IPCA e PTAX; Yahoo Finance para Ibovespa, S&amp;P 500, dólar, ouro e petróleo Brent — valores consultados em 11/12/2026, por volta das 10h38 (horário de Brasília). Retornos em moeda local, sem dividendos.</p>
+  <p>As calculadoras usam os valores que você informa e premissas exibidas em cada ferramenta. Conteúdo educacional: não é recomendação de investimento. Rentabilidade passada não garante rentabilidade futura.</p>
+</footer>
+<script>
+"use strict";
+/* ---------- Retrato de mercado (11/12/2026, ~10h38 BRT) ---------- */
+var SNAP = {
+  asOf: "11/12/2026 · 10h38",
+  refs: [
+    {nome:"Selic meta", valor:"13,75% a.a.", ref:"ref. 11/12/2026", num:13.75},
+    {nome:"CDI", valor:"13,65% a.a.", ref:"ref. 10/12/2026", num:13.65},
+    {nome:"IPCA 12 meses", valor:"4,82%", ref:"ref. 01/11/2026", num:4.82},
+    {nome:"Dólar PTAX (venda)", valor:"R$ 5,7344", ref:"ref. 10/12/2026", num:5.7344}
+  ],
+  mercado: [
+    {nome:"Ibovespa", valor:"166.492 pts", dia:0.56},
+    {nome:"S&P 500", valor:"7.047 pts", dia:-2.91},
+    {nome:"Dólar", valor:"R$ 5,75", dia:1.33},
+    {nome:"Ouro", valor:"US$ 3.749/oz", dia:0.10},
+    {nome:"Petróleo Brent", valor:"US$ 83,84/bbl", dia:-7.03}
+  ]
+};
+var CDI = 13.65, IPCA = 4.82, SELIC = 13.75;
+
+/* ---------- Utilidades ---------- */
+function $(s, el){ return (el||document).querySelector(s); }
+function $$(s, el){ return Array.prototype.slice.call((el||document).querySelectorAll(s)); }
+function num(v){ if(typeof v==="number") return v;
+  var s = String(v==null?"":v).trim().replace(/\s/g,"");
+  if(!s) return 0;
+  if(s.indexOf(",")>-1) s = s.replace(/\./g,"").replace(",","."); /* pt-BR: 1.234,56 */
+  else if((s.match(/\./g)||[]).length>1) s = s.replace(/\./g,""); /* milhares: 1.234.567 */
+  /* um único ponto é decimal: inputs type=number e range entregam "13.65", "0.35" */
+  var n = parseFloat(s); return isNaN(n)?0:n; }
+function fmt(n,d){ return n.toLocaleString("pt-BR",{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d}); }
+function pct(n,d){ return fmt(n,d==null?2:d)+"%"; }
+function brl(n){ return "R$ "+fmt(n,2); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function seedRng(seed){ var s=seed>>>0; return function(){ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+function barRow(label, value, max, display, cls){
+  var w = max>0 ? Math.max(0,Math.min(100, value/max*100)) : 0;
+  return '<div class="bar-row"><span>'+esc(label)+'</span><div class="bar-track"><div class="bar-fill '+(cls||"")+'" style="width:'+w+'%"></div></div><span style="text-align:right">'+esc(display)+'</span></div>';
+}
+function metric(l,v){ return '<div class="metric"><div class="l">'+esc(l)+'</div><div class="v">'+esc(v)+'</div></div>'; }
+
+/* ---------- Navegação ---------- */
+var TOOLS = [
+  ["painel","Pain"],["otimizador","Otimizador"],["comparador","Comparador"],
+  ["ativos","Análise de ativos"],["juros","Curva de juros"],["diversificacao","Diversificação"],
+  ["estudos","Estudos"],["renda-fixa","Renda fixa"]
+];
+TOOLS[0][1] = "Painel";
+var nav = $("#mainNav"), app = $("#app");
+TOOLS.forEach(function(t,i){
+  var b=document.createElement("button"); b.textContent=t[1]; b.dataset.tool=t[0];
+  if(i===0) b.className="on";
+  b.onclick=function(){
+    $$("nav button").forEach(function(x){x.classList.toggle("on",x===b);});
+    $$("section.tool").forEach(function(s){s.classList.toggle("on",s.id==="tool-"+t[0]);});
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+  nav.appendChild(b);
+  var sec=document.createElement("section"); sec.className="tool"+(i===0?" on":""); sec.id="tool-"+t[0];
+  app.appendChild(sec);
+});
+$("#headMeta").innerHTML =
+  "<span>Selic <b>13,75%</b></span><span>CDI <b>13,65%</b></span>"+
+  "<span>IPCA 12m <b>4,82%</b></span><span>Ibovespa <b>166.492</b> (+0,56%)</span>"+
+  "<span>Retrato de "+SNAP.asOf+"</span>";
+
+function secHead(title, desc){
+  return '<div class="sec-head"><h2>'+esc(title)+'</h2><p>'+desc+'</p></div>';
+}
+</script>
+<script>
+/* ================= PAINEL ================= */
+(function(){
+  var el = $("#tool-painel");
+  var refs = SNAP.refs.map(function(r){
+    return '<div class="card kpi"><div class="lbl">'+esc(r.nome)+'</div><div class="val">'+esc(r.valor)+'</div><div class="ref">'+esc(r.ref)+'</div></div>';
+  }).join("");
+  var maxDia = Math.max.apply(null, SNAP.mercado.map(function(m){return Math.abs(m.dia);}));
+  var merc = SNAP.mercado.map(function(m){
+    var cls = m.dia>=0 ? "up" : "down";
+    var sinal = m.dia>=0 ? "+" : "";
+    return '<div class="card kpi"><div class="lbl">'+esc(m.nome)+'</div><div class="val" style="font-size:clamp(17px,2.4vw,25px)">'+esc(m.valor)+'</div>'+
+      '<div class="'+cls+'">'+sinal+fmt(m.dia)+'% no dia</div>'+
+      '<div class="bar-track" style="margin-top:10px"><div class="bar-fill" style="width:'+(Math.abs(m.dia)/maxDia*100)+'%;background:'+(m.dia>=0?"var(--up)":"var(--down)")+'"></div></div></div>';
+  }).join("");
+  var juroReal = ((1+CDI/100)/(1+IPCA/100)-1)*100;
+  el.innerHTML =
+    secHead("Painel", "Referências do Banco Central e o retrato do mercado em "+SNAP.asOf+" (Brasília). Use as abas acima para otimizar, comparar e simular.") +
+    '<div class="grid g4">'+refs+'</div>'+
+    '<h3 class="serif" style="margin:26px 0 12px;font-size:22px">Mercado</h3>'+
+    '<div class="grid g5">'+merc+'</div>'+
+    '<div class="grid g2" style="margin-top:16px">'+
+      '<div class="card"><h3>Leitura rápida</h3>'+
+        barRow("CDI", CDI, 15, pct(CDI)) +
+        barRow("Selic meta", SELIC, 15, pct(SELIC), "plum") +
+        barRow("IPCA 12m", IPCA, 15, pct(IPCA)) +
+        barRow("Juro real (CDI)", juroReal, 15, pct(juroReal), "plum") +
+        '<p class="note">Juro real aproximado: CDI descontado do IPCA de 12 meses. Com a Selic em 13,75%, o pós-fixado segue pagando ganho real elevado — o ponto de comparação de qualquer carteira hoje.</p></div>'+
+      '<div class="card"><h3>Por onde começar</h3>'+
+        '<p class="note" style="font-size:14.5px"><strong>Otimizador</strong> — fronteira eficiente a partir de retorno e volatilidade esperados.<br>'+
+        '<strong>Comparador</strong> — duas carteiras lado a lado: Sharpe, Sortino, VaR, CVaR e setores.<br>'+
+        '<strong>Curva de juros</strong> — taxas DI por vencimento e o que elas implicam para o Copom.<br>'+
+        '<strong>Diversificação</strong> — suba o relatório da sua carteira (.xlsx ou .csv) e veja concentração e classes.<br>'+
+        '<strong>Renda fixa</strong> — vale trocar de título? Com IR, IOF e marcação a mercado.</p></div>'+
+    '</div>';
+})();
+
+/* ================= OTIMIZADOR ================= */
+(function(){
+  var el = $("#tool-otimizador");
+  var rows = [
+    {nome:"Pós-fixado (CDI)", ret:13.65, vol:0.4},
+    {nome:"Prefixado", ret:14.20, vol:4.5},
+    {nome:"IPCA+", ret:12.60, vol:6.0},
+    {nome:"Ações Brasil", ret:16.00, vol:22.0},
+    {nome:"FIIs", ret:12.00, vol:11.0},
+    {nome:"Exterior (US$)", ret:11.00, vol:15.0}
+  ];
+  el.innerHTML =
+    secHead("Otimizar carteira", "Fronteira eficiente por simulação: informe retorno e volatilidade esperados de cada classe (valores de exemplo, edite à vontade), a correlação média entre elas e as restrições de peso. O cálculo roda no seu navegador.") +
+    '<div class="grid g2">'+
+      '<div class="card"><h3>Universo de ativos</h3><div class="tbl-wrap"><table>'+
+        '<thead><tr><th>Ativo / classe</th><th class="num">Retorno % a.a.</th><th class="num">Volatilidade %</th><th></th></tr></thead>'+
+        '<tbody id="optRows"></tbody></table></div>'+
+        '<div class="row-btns"><button class="btn ghost sm" id="optAdd">+ Adicionar ativo</button></div>'+
+        '<div style="margin-top:16px">'+
+        '<label class="f">Objetivo<select id="optObj">'+
+          '<option value="sharpe">Maximizar Sharpe</option><option value="minvol">Minimizar volatilidade</option>'+
+          '<option value="maxret">Maximizar retorno</option></select></label>'+
+        '<label class="f">Correlação média entre ativos: <span id="optCorrLbl">0,35</span>'+
+          '<input type="range" id="optCorr" min="-0.2" max="0.9" step="0.05" value="0.35"></label>'+
+        '<div class="grid g2"><label class="f">Peso mínimo por ativo (%)<input type="number" id="optMin" value="0" min="0" max="50"></label>'+
+        '<label class="f">Peso máximo por ativo (%)<input type="number" id="optMax" value="60" min="10" max="100"></label></div>'+
+        '<label class="f">Horizonte (anos)<input type="number" id="optYears" value="5" min="1" max="10"></label>'+
+        '<button class="btn turq" id="optRun" style="width:100%">Calcular fronteira eficiente</button>'+
+        '<p class="note" style="margin-top:10px">Taxa livre de risco: CDI de '+pct(CDI)+' a.a. Simulação com 6.000 carteiras.</p>'+
+        '</div></div>'+
+      '<div><div class="card"><h3>Fronteira eficiente</h3><div id="optChart"><p class="note">Clique em calcular para gerar a fronteira.</p></div></div>'+
+      '<div class="card" style="margin-top:16px"><h3>Carteira sugerida pelo objetivo</h3><div id="optOut"><p class="note">O resultado aparece aqui.</p></div></div></div>'+
+    '</div>';
+  var tbody = $("#optRows", el);
+  function renderRows(){
+    tbody.innerHTML = rows.map(function(r,i){
+      return '<tr><td><input type="text" data-i="'+i+'" data-k="nome" value="'+esc(r.nome)+'"></td>'+
+        '<td><input type="number" step="0.1" data-i="'+i+'" data-k="ret" value="'+r.ret+'"></td>'+
+        '<td><input type="number" step="0.1" data-i="'+i+'" data-k="vol" value="'+r.vol+'"></td>'+
+        '<td><button class="del" data-del="'+i+'" aria-label="Remover">×</button></td></tr>';
+    }).join("");
+    $$("input", tbody).forEach(function(inp){
+      inp.oninput = function(){ var i=+inp.dataset.i, k=inp.dataset.k;
+        rows[i][k] = k==="nome" ? inp.value : num(inp.value); };
+    });
+    $$("[data-del]", tbody).forEach(function(b){
+      b.onclick = function(){ if(rows.length>2){ rows.splice(+b.dataset.del,1); renderRows(); } };
+    });
+  }
+  renderRows();
+  $("#optAdd", el).onclick = function(){ rows.push({nome:"Novo ativo", ret:12, vol:10}); renderRows(); };
+  $("#optCorr", el).oninput = function(){ $("#optCorrLbl", el).textContent = fmt(num(this.value)); };
+
+  function portStats(w, corr){
+    var mu=0; for(var i=0;i<w.length;i++) mu += w[i]*rows[i].ret;
+    var v=0;
+    for(var i=0;i<w.length;i++) for(var j=0;j<w.length;j++)
+      v += w[i]*w[j]*(i===j?1:corr)*rows[i].vol*rows[j].vol;
+    var sd = Math.sqrt(Math.max(v,0));
+    return {mu:mu, sd:sd, sharpe: sd>0 ? (mu-CDI)/sd : 0};
+  }
+  $("#optRun", el).onclick = function(){
+    var corr = num($("#optCorr", el).value), wMin = num($("#optMin", el).value)/100,
+        wMax = num($("#optMax", el).value)/100, obj = $("#optObj", el).value,
+        years = Math.max(1, num($("#optYears", el).value)), n = rows.length;
+    if(wMin*n > 1 || wMax*n < 1){
+      $("#optOut", el).innerHTML = '<p class="note">Restrições inviáveis para '+n+' ativos: ajuste peso mínimo/máximo.</p>'; return;
+    }
+    var rng = seedRng(42), pts = [], best = null;
+    for(var s=0;s<6000;s++){
+      var w=[], sum=0, i;
+      for(i=0;i<n;i++){ var x=-Math.log(1-rng()*0.999); w.push(x); sum+=x; }
+      for(i=0;i<n;i++) w[i]/=sum;
+      for(var it=0;it<30;it++){
+        var excess=0;
+        for(i=0;i<n;i++){ if(w[i]<wMin){excess+=wMin-w[i];w[i]=wMin;} if(w[i]>wMax){excess+=wMax-w[i];w[i]=wMax;} }
+        if(Math.abs(excess)<1e-9) break;
+        var free=0; for(i=0;i<n;i++) if(w[i]>wMin+1e-9 && w[i]<wMax-1e-9) free+=w[i];
+        if(free<=0) break;
+        for(i=0;i<n;i++) if(w[i]>wMin+1e-9 && w[i]<wMax-1e-9) w[i]+=excess*(w[i]/free);
+      }
+      var st = portStats(w, corr); st.w = w.slice(); pts.push(st);
+      var score = obj==="sharpe" ? st.sharpe : obj==="minvol" ? -st.sd : st.mu;
+      if(!best || score > best.score){ st.score = score; best = st; }
+    }
+    /* fronteira: melhor retorno por faixa de volatilidade */
+    var sdMin=Math.min.apply(null,pts.map(function(p){return p.sd;})),
+        sdMax=Math.max.apply(null,pts.map(function(p){return p.sd;})),
+        muMin=Math.min.apply(null,pts.map(function(p){return p.mu;})),
+        muMax=Math.max.apply(null,pts.map(function(p){return p.mu;}));
+    var buckets={};
+    pts.forEach(function(p){ var b=Math.round(p.sd);
+      if(!buckets[b] || p.mu>buckets[b].mu) buckets[b]=p; });
+    var frontier=[], bestMu=-Infinity;
+    Object.keys(buckets).map(function(k){return buckets[k];})
+      .sort(function(a,b){return a.sd-b.sd;})
+      .forEach(function(p){ if(p.mu>bestMu){ frontier.push(p); bestMu=p.mu; } });
+    var W=640,H=380,P=52;
+    function X(sd){ return P+(sd-sdMin)/Math.max(sdMax-sdMin,0.01)*(W-P-16); }
+    function Y(mu){ return H-P-(mu-muMin)/Math.max(muMax-muMin,0.01)*(H-P-16); }
+    var dots = pts.filter(function(_,i){return i%10===0;}).map(function(p){
+      return '<circle cx="'+X(p.sd).toFixed(1)+'" cy="'+Y(p.mu).toFixed(1)+'" r="2.4" fill="var(--turq)" opacity="0.35"/>';
+    }).join("");
+    var line = frontier.map(function(p,i){ return (i?"L":"M")+X(p.sd).toFixed(1)+" "+Y(p.mu).toFixed(1); }).join(" ");
+    $("#optChart", el).innerHTML =
+      '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico da fronteira eficiente">'+
+      '<line x1="'+P+'" y1="'+(H-P)+'" x2="'+(W-10)+'" y2="'+(H-P)+'" stroke="var(--line)"/>'+
+      '<line x1="'+P+'" y1="10" x2="'+P+'" y2="'+(H-P)+'" stroke="var(--line)"/>'+dots+
+      '<path d="'+line+'" fill="none" stroke="var(--plum)" stroke-width="2.5"/>'+
+      '<circle cx="'+X(best.sd)+'" cy="'+Y(best.mu)+'" r="7" fill="var(--gold)" stroke="#fff" stroke-width="2"/>'+
+      '<text x="'+(W-10)+'" y="'+(H-14)+'" text-anchor="end" font-size="13" fill="var(--muted)">Volatilidade % a.a. →</text>'+
+      '<text x="12" y="24" font-size="13" fill="var(--muted)">Retorno % a.a.</text>'+
+      '<text x="'+P+'" y="'+(H-30)+'" font-size="12" fill="var(--muted)">'+fmt(sdMin,1)+'%</text>'+
+      '<text x="'+(W-16)+'" y="'+(H-30)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+fmt(sdMax,1)+'%</text>'+
+      '<text x="'+(P-6)+'" y="'+Y(muMax)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+fmt(muMax,1)+'%</text>'+
+      '<text x="'+(P-6)+'" y="'+Y(muMin)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+fmt(muMin,1)+'%</text></svg>'+
+      '<p class="note">Cada ponto é uma carteira simulada; a linha é a fronteira eficiente e o ponto dourado é a carteira do objetivo escolhido.</p>';
+    var maxW = Math.max.apply(null, best.w);
+    var acum = (Math.pow(1+best.mu/100, years)-1)*100;
+    $("#optOut", el).innerHTML =
+      '<div class="metric-grid" style="margin-bottom:14px">'+
+        metric("Retorno esperado", pct(best.mu)+" a.a.")+
+        metric("Volatilidade", pct(best.sd)+" a.a.")+
+        metric("Sharpe (vs CDI)", fmt(best.sharpe))+
+        metric("Acumulado "+years+" anos*", pct(acum,1))+
+      '</div>'+
+      rows.map(function(r,i){ return barRow(r.nome, best.w[i]*100, maxW*100, pct(best.w[i]*100,1)); }).join("")+
+      '<p class="note">*Sem considerar volatilidade no caminho (retorno constante). Premissas são as que você informou acima.</p>';
+  };
+})();
+</script>
+<script>
+/* ================= COMPARADOR ================= */
+(function(){
+  var el = $("#tool-comparador");
+  function mkRows(list){ return list.map(function(r){return {t:r[0],p:r[1],ret:r[2],vol:r[3],setor:r[4]};}); }
+  var A = mkRows([["Pós-fixado",40,13.65,0.4,"Renda fixa"],["Prefixado",20,14.2,4.5,"Renda fixa"],
+                  ["Ações",25,16,22,"Ações"],["FIIs",15,12,11,"Imobiliário"]]);
+  var B = mkRows([["Pós-fixado",20,13.65,0.4,"Renda fixa"],["IPCA+",30,12.6,6,"Renda fixa"],
+                  ["Ações",35,16,22,"Ações"],["Exterior",15,11,15,"Exterior"]]);
+  function tableHtml(id, titulo){
+    return '<div class="card"><h3>'+titulo+'</h3><div class="tbl-wrap"><table>'+
+      '<thead><tr><th>Ativo</th><th class="num">Peso %</th><th class="num">Ret. %</th><th class="num">Vol. %</th><th>Setor</th><th></th></tr></thead>'+
+      '<tbody id="'+id+'"></tbody></table></div>'+
+      '<div class="row-btns"><button class="btn ghost sm" data-add="'+id+'">+ Adicionar</button></div>'+
+      '<p class="note" data-total="'+id+'"></p></div>';
+  }
+  el.innerHTML =
+    secHead("Comparar carteiras", "Carteira A × Carteira B a partir de peso, retorno e volatilidade esperados de cada posição (exemplos editáveis). Métricas paramétricas, com rebalanceamento e CDI de "+pct(CDI)+" como referência.") +
+    '<div class="grid g2">'+tableHtml("cmpA","Carteira A")+tableHtml("cmpB","Carteira B")+'</div>'+
+    '<div class="card" style="margin-top:16px"><div class="grid g3">'+
+      '<label class="f">Horizonte (anos)<input type="number" id="cmpYears" value="5" min="1" max="10"></label>'+
+      '<label class="f">Correlação média: <span id="cmpCorrLbl">0,35</span><input type="range" id="cmpCorr" min="-0.2" max="0.9" step="0.05" value="0.35"></label>'+
+      '<label class="f">Valor inicial (R$)<input type="number" id="cmpValor" value="100000" min="0"></label></div>'+
+      '<button class="btn turq" id="cmpRun" style="width:100%">Executar comparação</button>'+
+      '<div id="cmpOut" style="margin-top:18px"></div></div>';
+  function render(id, rows){
+    var tb = $("#"+id, el);
+    tb.innerHTML = rows.map(function(r,i){
+      return '<tr><td><input type="text" data-i="'+i+'" data-k="t" value="'+esc(r.t)+'"></td>'+
+      '<td><input type="number" data-i="'+i+'" data-k="p" value="'+r.p+'"></td>'+
+      '<td><input type="number" step="0.1" data-i="'+i+'" data-k="ret" value="'+r.ret+'"></td>'+
+      '<td><input type="number" step="0.1" data-i="'+i+'" data-k="vol" value="'+r.vol+'"></td>'+
+      '<td><input type="text" data-i="'+i+'" data-k="setor" value="'+esc(r.setor)+'"></td>'+
+      '<td><button class="del" data-del="'+i+'" aria-label="Remover">×</button></td></tr>';
+    }).join("");
+    $$("input", tb).forEach(function(inp){ inp.oninput=function(){
+      var k=inp.dataset.k; rows[+inp.dataset.i][k] = (k==="t"||k==="setor") ? inp.value : num(inp.value); total(id,rows); }; });
+    $$("[data-del]", tb).forEach(function(b){ b.onclick=function(){
+      if(rows.length>1){ rows.splice(+b.dataset.del,1); render(id,rows); } }; });
+    total(id, rows);
+  }
+  function total(id, rows){
+    var s = rows.reduce(function(a,r){return a+r.p;},0);
+    $('[data-total="'+id+'"]', el).textContent = "Peso total: "+fmt(s,1)+"%"+(Math.abs(s-100)>0.5?" — será normalizado para 100% no cálculo.":"");
+  }
+  render("cmpA", A); render("cmpB", B);
+  $$("[data-add]", el).forEach(function(b){ b.onclick=function(){
+    var rows = b.dataset.add==="cmpA" ? A : B;
+    rows.push({t:"Novo ativo",p:10,ret:12,vol:10,setor:"Outros"}); render(b.dataset.add, rows); }; });
+  $("#cmpCorr", el).oninput = function(){ $("#cmpCorrLbl", el).textContent = fmt(num(this.value)); };
+
+  function stats(rows, corr){
+    var tot = rows.reduce(function(a,r){return a+r.p;},0) || 1;
+    var w = rows.map(function(r){return r.p/tot;});
+    var mu = 0; rows.forEach(function(r,i){ mu += w[i]*r.ret; });
+    var v = 0;
+    rows.forEach(function(r,i){ rows.forEach(function(q,j){
+      v += w[i]*w[j]*(i===j?1:corr)*r.vol*q.vol; }); });
+    var sd = Math.sqrt(Math.max(v,0));
+    var downside = sd*0.72;
+    var setores = {};
+    rows.forEach(function(r,i){ setores[r.setor] = (setores[r.setor]||0) + w[i]*100; });
+    return { mu:mu, sd:sd, sharpe: sd>0?(mu-CDI)/sd:0,
+      sortino: downside>0?(mu-CDI)/downside:0,
+      var95: -(mu-1.645*sd), cvar95: -(mu-2.063*sd),
+      dd: -2.2*sd, setores:setores };
+  }
+  $("#cmpRun", el).onclick = function(){
+    var corr=num($("#cmpCorr",el).value), years=Math.max(1,num($("#cmpYears",el).value)),
+        valor=num($("#cmpValor",el).value);
+    var a=stats(A,corr), b=stats(B,corr);
+    function acum(s){ return valor*Math.pow(1+s.mu/100, years); }
+    function linha(nome, va, vb, melhor){
+      var ca = melhor==="a" ? ' class="up"' : "", cb = melhor==="b" ? ' class="up"' : "";
+      return '<tr><td>'+nome+'</td><td class="num"><span'+ca+'>'+va+'</span></td><td class="num"><span'+cb+'>'+vb+'</span></td></tr>';
+    }
+    function win(x,y,maior){ if(Math.abs(x-y)<1e-9) return ""; return (maior? x>y : x<y) ? "a" : "b"; }
+    var setoresHtml = ["A","B"].map(function(k){
+      var s = k==="A"?a:b;
+      var keys = Object.keys(s.setores).sort(function(x,y){return s.setores[y]-s.setores[x];});
+      var max = Math.max.apply(null, keys.map(function(x){return s.setores[x];}));
+      return '<div><h3>Setores — Carteira '+k+'</h3>'+
+        keys.map(function(x){ return barRow(x, s.setores[x], max, pct(s.setores[x],1), k==="B"?"plum":""); }).join("")+'</div>';
+    }).join("");
+    $("#cmpOut", el).innerHTML =
+      '<div class="tbl-wrap"><table><thead><tr><th>Métrica (anual)</th><th class="num">Carteira A</th><th class="num">Carteira B</th></tr></thead><tbody>'+
+      linha("Retorno esperado", pct(a.mu), pct(b.mu), win(a.mu,b.mu,true))+
+      linha("Volatilidade", pct(a.sd), pct(b.sd), win(a.sd,b.sd,false))+
+      linha("Sharpe (vs CDI)", fmt(a.sharpe), fmt(b.sharpe), win(a.sharpe,b.sharpe,true))+
+      linha("Sortino (aprox.)", fmt(a.sortino), fmt(b.sortino), win(a.sortino,b.sortino,true))+
+      linha("VaR 95% (1 ano, perda)", pct(a.var95), pct(b.var95), win(a.var95,b.var95,false))+
+      linha("CVaR 95% (1 ano, perda)", pct(a.cvar95), pct(b.cvar95), win(a.cvar95,b.cvar95,false))+
+      linha("Drawdown estimado", pct(a.dd,1), pct(b.dd,1), win(a.dd,b.dd,true))+
+      linha("Valor em "+years+" anos*", brl(acum(a)), brl(acum(b)), win(acum(a),acum(b),true))+
+      linha("CDI no mesmo período*", brl(valor*Math.pow(1+CDI/100,years)), brl(valor*Math.pow(1+CDI/100,years)), "")+
+      '</tbody></table></div>'+
+      '<div class="grid g2" style="margin-top:18px">'+setoresHtml+'</div>'+
+      '<p class="note" style="margin-top:12px">*Projeção a retorno constante, sem impostos e custos. VaR/CVaR paramétricos (distribuição normal) e drawdown como múltiplo da volatilidade: são estimativas a partir das suas premissas, não garantias.</p>';
+  };
+})();
+
+/* ================= ANÁLISE DE ATIVOS ================= */
+(function(){
+  var el = $("#tool-ativos");
+  var idxRows = SNAP.mercado.map(function(m){
+    return '<tr><td>'+esc(m.nome)+'</td><td class="num">'+esc(m.valor)+'</td><td class="num '+(m.dia>=0?"up":"down")+'">'+(m.dia>=0?"+":"")+fmt(m.dia)+'%</td></tr>';
+  }).join("");
+  el.innerHTML =
+    secHead("Análise de ativos", "Índices e moedas do retrato de "+SNAP.asOf+" e uma ficha de múltiplos: informe os dados da empresa (preço, lucro por ação, valor patrimonial, dividendos, ROE, margem e dívida) e veja P/L, P/VP, dividend yield e a leitura de cada indicador.") +
+    '<div class="grid g2">'+
+      '<div class="card"><h3>Índices e moedas</h3><div class="tbl-wrap"><table>'+
+        '<thead><tr><th>Ativo</th><th class="num">Valor</th><th class="num">No dia</th></tr></thead><tbody>'+idxRows+'</tbody></table></div>'+
+        '<p class="note" style="margin-top:10px">Referências: Selic '+pct(SELIC)+' · CDI '+pct(CDI)+' · IPCA 12m '+pct(IPCA)+' · PTAX R$ 5,7344.</p>'+
+        '<h3 style="margin-top:20px">Crédito e fundos</h3>'+
+        '<p class="note" style="font-size:14.5px">Para crédito privado e fundos, confira na lâmina/CVM: rating e garantias do emissor, duration, taxa vs CDI, liquidez (prazo de resgate), taxa de administração/performance e patrimônio. A aba <strong>Diversificação</strong> lê o relatório da sua carteira e a aba <strong>Renda fixa</strong> compara títulos com IR e IOF.</p></div>'+
+      '<div class="card"><h3>Ficha de múltiplos</h3>'+
+        '<div class="grid g2">'+
+        '<label class="f">Ticker / empresa<input type="text" id="atNome" placeholder="Ex.: PETR4"></label>'+
+        '<label class="f">Preço atual (R$)<input type="number" id="atPreco" step="0.01" placeholder="0,00"></label>'+
+        '<label class="f">Lucro por ação 12m (R$)<input type="number" id="atLpa" step="0.01"></label>'+
+        '<label class="f">Valor patrimonial/ação (R$)<input type="number" id="atVpa" step="0.01"></label>'+
+        '<label class="f">Dividendos 12m/ação (R$)<input type="number" id="atDiv" step="0.01"></label>'+
+        '<label class="f">ROE (%)<input type="number" id="atRoe" step="0.1"></label>'+
+        '<label class="f">Margem líquida (%)<input type="number" id="atMargem" step="0.1"></label>'+
+        '<label class="f">Dívida líquida / EBITDA (x)<input type="number" id="atDivida" step="0.1"></label>'+
+        '</div><button class="btn turq" id="atRun" style="width:100%">Calcular múltiplos</button>'+
+        '<div id="atOut" style="margin-top:16px"><p class="note">Preencha os dados da demonstração financeira e calcule. Campos vazios são ignorados.</p></div></div>'+
+    '</div>';
+  $("#atRun", el).onclick = function(){
+    var preco=num($("#atPreco",el).value), lpa=num($("#atLpa",el).value), vpa=num($("#atVpa",el).value),
+        div=num($("#atDiv",el).value), roe=num($("#atRoe",el).value),
+        margem=num($("#atMargem",el).value), divida=num($("#atDivida",el).value),
+        nome=$("#atNome",el).value.trim();
+    if(preco<=0){ $("#atOut",el).innerHTML='<p class="note">Informe o preço atual para calcular.</p>'; return; }
+    var cards=[], leitura=[];
+    if(lpa!==0){ var pl=preco/lpa; cards.push(metric("P/L", fmt(pl,1)+"x"));
+      leitura.push(pl<0?"P/L negativo: a empresa teve prejuízo nos últimos 12 meses.":
+        pl<8?"P/L abaixo de 8x: preço baixo frente ao lucro — confira se o lucro é recorrente.":
+        pl<=18?"P/L entre 8x e 18x: faixa comum para empresas maduras na B3.":
+        "P/L acima de 18x: o mercado precifica crescimento forte; exige entrega."); }
+    if(vpa>0){ var pvp=preco/vpa; cards.push(metric("P/VP", fmt(pvp)+"x"));
+      leitura.push(pvp<1?"P/VP abaixo de 1: negocia abaixo do valor patrimonial contábil.":
+        pvp<=2.5?"P/VP entre 1 e 2,5: prêmio moderado sobre o patrimônio.":
+        "P/VP acima de 2,5: prêmio alto sobre o patrimônio; compare com pares do setor."); }
+    if(div>0){ var dy=div/preco*100; cards.push(metric("Dividend yield", pct(dy)));
+      leitura.push("DY de "+pct(dy)+" nos últimos 12 meses"+(dy>CDI?" — acima do CDI atual ("+pct(CDI)+"), verifique sustentabilidade do payout.":
+        " — abaixo do CDI atual ("+pct(CDI)+").")); }
+    if(roe!==0){ cards.push(metric("ROE", pct(roe,1)));
+      leitura.push(roe>=15?"ROE de "+pct(roe,1)+": rentabilidade sobre patrimônio forte.":
+        roe>=8?"ROE de "+pct(roe,1)+": rentabilidade moderada.":
+        "ROE de "+pct(roe,1)+": rentabilidade baixa frente ao custo de capital no Brasil."); }
+    if(margem!==0) cards.push(metric("Margem líquida", pct(margem,1)));
+    if(divida!==0){ cards.push(metric("Dív. líq./EBITDA", fmt(divida,1)+"x"));
+      leitura.push(divida<=2?"Alavancagem confortável (até 2x EBITDA).":
+        divida<=3.5?"Alavancagem moderada (2x a 3,5x): acompanhe vencimentos e custo da dívida.":
+        "Alavancagem alta (acima de 3,5x): risco financeiro relevante, sobretudo com Selic em "+pct(SELIC)+"."); }
+    $("#atOut", el).innerHTML =
+      (nome?'<p style="margin:0 0 10px"><span class="tag">'+esc(nome)+'</span></p>':"")+
+      '<div class="metric-grid">'+cards.join("")+'</div>'+
+      (leitura.length?'<ul class="note" style="font-size:14px;padding-left:18px;margin:14px 0 0">'+
+        leitura.map(function(l){return "<li>"+esc(l)+"</li>";}).join("")+"</ul>":"")+
+      '<p class="note" style="margin-top:10px">Leitura educacional dos múltiplos informados — compare sempre com empresas do mesmo setor.</p>';
+  };
+})();
+
+/* ================= CURVA DE JUROS ================= */
+(function(){
+  var el = $("#tool-juros");
+  var tenors = [
+    {label:"3 meses", anos:0.25},{label:"6 meses", anos:0.5},{label:"1 ano", anos:1},
+    {label:"2 anos", anos:2},{label:"3 anos", anos:3},{label:"5 anos", anos:5}
+  ];
+  el.innerHTML =
+    secHead("Curva de juros", "Taxas DI por vencimento e as taxas a termo implícitas entre elas — a leitura do mercado para a trajetória da Selic. Os valores começam achatados no CDI atual ("+pct(CDI)+"); edite com as taxas do pregão (B3) para ver a curva real.") +
+    '<div class="grid g2">'+
+      '<div class="card"><h3>Taxas DI (% a.a.)</h3><div class="tbl-wrap"><table>'+
+        '<thead><tr><th>Vencimento</th><th class="num">Taxa % a.a.</th></tr></thead><tbody>'+
+        tenors.map(function(t,i){
+          return '<tr><td>'+t.label+'</td><td><input type="number" step="0.01" id="di'+i+'" value="'+CDI+'"></td></tr>';
+        }).join("")+'</tbody></table></div>'+
+        '<button class="btn turq" id="diRun" style="width:100%;margin-top:14px">Traçar curva</button>'+
+        '<p class="note" style="margin-top:10px">Selic meta atual: '+pct(SELIC)+' a.a. Curva inclinada para baixo sugere cortes esperados; para cima, altas ou prêmio de prazo.</p></div>'+
+      '<div><div class="card"><h3>Curva DI</h3><div id="diChart"></div></div>'+
+      '<div class="card" style="margin-top:16px"><h3>Taxas a termo implícitas</h3><div id="diOut"></div></div></div>'+
+    '</div>';
+  function draw(){
+    var rates = tenors.map(function(_,i){ return num($("#di"+i, el).value); });
+    var W=640,H=340,P=54;
+    var rMin=Math.min.apply(null,rates.concat([SELIC]))-0.4,
+        rMax=Math.max.apply(null,rates.concat([SELIC]))+0.4;
+    function X(a){ return P+Math.sqrt(a/5)*(W-P-18); }
+    function Y(r){ return H-P-(r-rMin)/(rMax-rMin)*(H-P-18); }
+    var pts = tenors.map(function(t,i){ return [X(t.anos),Y(rates[i])]; });
+    var path = pts.map(function(p,i){ return (i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1); }).join(" ");
+    $("#diChart", el).innerHTML =
+      '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Curva de juros DI">'+
+      '<line x1="'+P+'" y1="'+Y(SELIC)+'" x2="'+(W-12)+'" y2="'+Y(SELIC)+'" stroke="var(--gold)" stroke-dasharray="5 4"/>'+
+      '<text x="'+(W-14)+'" y="'+(Y(SELIC)-6)+'" text-anchor="end" font-size="12.5" fill="var(--gold)">Selic meta '+pct(SELIC)+'</text>'+
+      '<path d="'+path+'" fill="none" stroke="var(--turq)" stroke-width="3"/>'+
+      pts.map(function(p,i){
+        return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="var(--plum)"/>'+
+          '<text x="'+p[0]+'" y="'+(p[1]-12)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">'+fmt(rates[i])+'%</text>'+
+          '<text x="'+p[0]+'" y="'+(H-P+22)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+tenors[i].label+'</text>';
+      }).join("")+'</svg>';
+    var fwdRows = "";
+    for(var i=1;i<tenors.length;i++){
+      var t1=tenors[i-1].anos, t2=tenors[i].anos;
+      var f = (Math.pow(1+rates[i]/100,t2)/Math.pow(1+rates[i-1]/100,t1));
+      var fwd = (Math.pow(f,1/(t2-t1))-1)*100;
+      fwdRows += '<tr><td>'+tenors[i-1].label+' → '+tenors[i].label+'</td><td class="num">'+pct(fwd)+'</td>'+
+        '<td>'+(fwd<SELIC-0.25?"abaixo da Selic atual (corte precificado)":fwd>SELIC+0.25?"acima da Selic atual (alta/prêmio)":"em linha com a Selic atual")+'</td></tr>';
+    }
+    $("#diOut", el).innerHTML =
+      '<div class="tbl-wrap"><table><thead><tr><th>Trecho</th><th class="num">Taxa a termo</th><th>Leitura</th></tr></thead><tbody>'+
+      fwdRows+'</tbody></table></div>'+
+      '<p class="note" style="margin-top:10px">A taxa a termo é a taxa média implícita naquele trecho futuro, calculada das taxas DI informadas.</p>';
+  }
+  $("#diRun", el).onclick = draw;
+  tenors.forEach(function(_,i){ $("#di"+i, el).oninput = draw; });
+  draw();
+})();
+</script>
+<script>
+/* ================= DIVERSIFICAÇÃO ================= */
+(function(){
+  var el = $("#tool-diversificacao");
+  el.innerHTML =
+    secHead("Diversificação", "Suba o relatório da sua carteira em .xlsx ou .csv (por exemplo, o relatório de posição da XP) — a leitura acontece no seu navegador, nada é enviado. A ferramenta soma por classe, mede concentração e compara com uma alocação de referência editável.") +
+    '<div class="grid g2">'+
+      '<div class="card"><h3>1 · Envie ou cole a carteira</h3>'+
+        '<input type="file" id="dvFile" accept=".xlsx,.xls,.csv" aria-label="Arquivo da carteira">'+
+        '<p class="note" style="margin:12px 0 6px">Ou cole linhas no formato <em>ativo; classe; valor</em>:</p>'+
+        '<textarea id="dvPaste" rows="6" placeholder="Tesouro Selic; Renda fixa; 50000&#10;PETR4; Ações; 20000&#10;HGLG11; FIIs; 15000"></textarea>'+
+        '<div class="row-btns"><button class="btn turq" id="dvPasteRun">Analisar texto colado</button>'+
+        '<button class="btn ghost" id="dvExample">Ver com exemplo</button></div>'+
+        '<p class="note" id="dvStatus" style="margin-top:10px"></p></div>'+
+      '<div class="card"><h3>2 · Alocação de referência (%)</h3>'+
+        ["Renda fixa","Ações","FIIs","Exterior","Caixa"].map(function(c,i){
+          var def=[50,25,10,10,5][i];
+          return '<label class="f">'+c+'<input type="number" class="dvMeta" data-classe="'+c+'" value="'+def+'" min="0" max="100"></label>';
+        }).join("")+
+        '<p class="note">Ajuste para o perfil do cliente. A comparação aparece no resultado, com o desvio de cada classe.</p></div>'+
+    '</div>'+
+    '<div id="dvOut" style="margin-top:16px"></div>';
+
+  function parseValor(v){
+    if(typeof v==="number") return v;
+    var s=String(v||"").replace(/[R$\s]/g,"");
+    if(s.indexOf(",")>-1) s=s.replace(/\./g,"").replace(",",".");
+    var n=parseFloat(s); return isNaN(n)?0:n;
+  }
+  function analisar(posicoes, origem){
+    posicoes = posicoes.filter(function(p){ return p.valor>0; });
+    if(!posicoes.length){
+      $("#dvStatus",el).textContent="Não encontrei posições com valor positivo. Confira as colunas de ativo, classe e valor/saldo.";
+      return;
+    }
+    var total = posicoes.reduce(function(a,p){return a+p.valor;},0);
+    var porClasse={}, porAtivo={};
+    posicoes.forEach(function(p){
+      porClasse[p.classe]=(porClasse[p.classe]||0)+p.valor;
+      porAtivo[p.ativo]=(porAtivo[p.ativo]||0)+p.valor;
+    });
+    var classes=Object.keys(porClasse).sort(function(a,b){return porClasse[b]-porClasse[a];});
+    var ativos=Object.keys(porAtivo).sort(function(a,b){return porAtivo[b]-porAtivo[a];});
+    var hhi=ativos.reduce(function(a,k){ var s=porAtivo[k]/total; return a+s*s; },0);
+    var top5=ativos.slice(0,5).reduce(function(a,k){return a+porAtivo[k];},0)/total*100;
+    var maior=ativos[0], maiorPct=porAtivo[maior]/total*100;
+    var maxClasse=Math.max.apply(null,classes.map(function(c){return porClasse[c]/total*100;}));
+    var metas={};
+    $$(".dvMeta",el).forEach(function(inp){ metas[inp.dataset.classe]=num(inp.value); });
+    var metaRows=Object.keys(metas).map(function(c){
+      var atual=(porClasse[c]||0)/total*100, desvio=atual-metas[c];
+      return '<tr><td>'+esc(c)+'</td><td class="num">'+pct(atual,1)+'</td><td class="num">'+pct(metas[c],1)+'</td>'+
+        '<td class="num '+(Math.abs(desvio)<=3?"up":desvio>0?"down":"")+'">'+(desvio>=0?"+":"")+fmt(desvio,1)+' p.p.</td></tr>';
+    }).join("");
+    $("#dvStatus",el).textContent="Carteira lida ("+origem+"): "+posicoes.length+" posições, total de "+brl(total)+".";
+    $("#dvOut",el).innerHTML =
+      '<div class="card"><h3>Resultado</h3>'+
+      '<div class="metric-grid" style="margin-bottom:16px">'+
+        metric("Patrimônio", brl(total))+metric("Posições", String(ativos.length))+
+        metric("Maior posição", pct(maiorPct,1))+metric("Top 5", pct(top5,1))+
+        metric("Concentração (HHI)", fmt(hhi,3))+
+      '</div>'+
+      '<p class="note" style="margin-bottom:14px">Maior posição: <strong>'+esc(maior)+'</strong> ('+pct(maiorPct,1)+'). '+
+      (hhi>0.25?"HHI acima de 0,25 indica carteira concentrada.":hhi>0.15?"HHI entre 0,15 e 0,25: concentração moderada.":"HHI abaixo de 0,15: carteira bem pulverizada.")+'</p>'+
+      '<div class="grid g2"><div><h3>Por classe</h3>'+
+        classes.map(function(c){ var p=porClasse[c]/total*100;
+          return barRow(c,p,maxClasse,pct(p,1)+" · "+brl(porClasse[c])); }).join("")+
+      '</div><div><h3>Vs. referência</h3><div class="tbl-wrap"><table>'+
+        '<thead><tr><th>Classe</th><th class="num">Atual</th><th class="num">Meta</th><th class="num">Desvio</th></tr></thead>'+
+        '<tbody>'+metaRows+'</tbody></table></div></div></div>'+
+      '<h3 style="margin-top:20px">Maiores posições</h3><div class="tbl-wrap"><table>'+
+        '<thead><tr><th>Ativo</th><th class="num">Valor</th><th class="num">% da carteira</th></tr></thead><tbody>'+
+        ativos.slice(0,10).map(function(k){
+          return '<tr><td>'+esc(k)+'</td><td class="num">'+brl(porAtivo[k])+'</td><td class="num">'+pct(porAtivo[k]/total*100,1)+'</td></tr>';
+        }).join("")+'</tbody></table></div></div>';
+  }
+  function deLinhas(linhas){
+    if(!linhas.length) return [];
+    var head=linhas[0].map(function(c){return String(c||"").toLowerCase();});
+    function col(palavras){ for(var i=0;i<head.length;i++)
+      for(var j=0;j<palavras.length;j++) if(head[i].indexOf(palavras[j])>-1) return i; return -1; }
+    var cAtivo=col(["ativo","papel","ticker","produto","nome","descri"]),
+        cClasse=col(["classe","tipo","categoria","segmento"]),
+        cValor=col(["valor","saldo","posição","posicao","montante","financeiro"]);
+    var temCabecalho = cValor>-1;
+    if(cAtivo<0) cAtivo=0; if(cValor<0) cValor=linhas[0].length-1;
+    var out=[];
+    linhas.slice(temCabecalho?1:0).forEach(function(l){
+      var valor=parseValor(l[cValor]);
+      if(valor>0) out.push({ativo:String(l[cAtivo]||"Sem nome"),
+        classe:cClasse>-1&&l[cClasse]?String(l[cClasse]):"Sem classe", valor:valor});
+    });
+    return out;
+  }
+  $("#dvFile",el).onchange=function(){
+    var f=this.files[0]; if(!f) return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        if(/\.csv$/i.test(f.name)){
+          var linhas=String(reader.result).split(/\r?\n/).filter(Boolean)
+            .map(function(l){ return l.split(/[;\t]/); });
+          analisar(deLinhas(linhas), f.name);
+        } else {
+          if(typeof XLSX==="undefined"){ $("#dvStatus",el).textContent="Leitor de planilha não carregou; tente o formato .csv ou cole os dados."; return; }
+          var wb=XLSX.read(new Uint8Array(reader.result),{type:"array"});
+          var ws=wb.Sheets[wb.SheetNames[0]];
+          var linhas2=XLSX.utils.sheet_to_json(ws,{header:1,defval:""});
+          analisar(deLinhas(linhas2), f.name);
+        }
+      }catch(e){ $("#dvStatus",el).textContent="Não consegui ler o arquivo: "+e.message; }
+    };
+    if(/\.csv$/i.test(f.name)) reader.readAsText(f); else reader.readAsArrayBuffer(f);
+  };
+  $("#dvPasteRun",el).onclick=function(){
+    var linhas=$("#dvPaste",el).value.split(/\r?\n/).filter(function(l){return l.trim();})
+      .map(function(l){ return l.split(/[;\t]/).map(function(c){return c.trim();}); });
+    if(linhas.length && isNaN(parseValor(linhas[0][linhas[0].length-1]))===false && linhas[0].length===3 && parseValor(linhas[0][2])===0)
+      linhas.shift();
+    analisar(deLinhas([["ativo","classe","valor"]].concat(linhas)), "texto colado");
+  };
+  $("#dvExample",el).onclick=function(){
+    analisar([
+      {ativo:"Tesouro Selic 2029",classe:"Renda fixa",valor:60000},
+      {ativo:"CDB 110% CDI",classe:"Renda fixa",valor:40000},
+      {ativo:"PETR4",classe:"Ações",valor:18000},
+      {ativo:"VALE3",classe:"Ações",valor:12000},
+      {ativo:"HGLG11",classe:"FIIs",valor:15000},
+      {ativo:"IVVB11",classe:"Exterior",valor:10000},
+      {ativo:"Caixa",classe:"Caixa",valor:5000}
+    ], "exemplo ilustrativo");
+  };
+})();
+
+/* ================= ESTUDOS ================= */
+(function(){
+  var el = $("#tool-estudos");
+  var carteiras = ["Long Only","Long Only + FIIs","Long Only + Crédito Privado","Previdenciária","Crédito Privado","Carteira sugerida XP"];
+  var atual = carteiras.length-1;
+  var dados = {};
+  carteiras.forEach(function(c){ dados[c]=[{ativo:"",classe:"Renda fixa",peso:""},{ativo:"",classe:"Ações",peso:""},{ativo:"",classe:"FIIs",peso:""}]; });
+  el.innerHTML =
+    secHead("Estudos", "Estrutura das carteiras de estudo pronta para receber as composições — a próxima etapa troca o conteúdo pelas carteiras públicas sugeridas da XP. Selecione a carteira, preencha ativo, classe e peso, e veja a alocação e a concentração. Dá para baixar a composição em CSV.") +
+    '<div class="row-btns" id="esTabs" style="margin:0 0 16px"></div>'+
+    '<div class="grid g2">'+
+      '<div class="card"><h3 id="esTitulo"></h3><div class="tbl-wrap"><table>'+
+        '<thead><tr><th>Ativo</th><th>Classe</th><th class="num">Peso %</th><th></th></tr></thead>'+
+        '<tbody id="esRows"></tbody></table></div>'+
+        '<div class="row-btns"><button class="btn ghost sm" id="esAdd">+ Adicionar ativo</button>'+
+        '<button class="btn ghost sm" id="esCsv">Baixar CSV</button></div>'+
+        '<p class="note" id="esTotal" style="margin-top:10px"></p></div>'+
+      '<div class="card"><h3>Alocação por classe</h3><div id="esOut"><p class="note">Preencha os pesos para ver a alocação.</p></div></div>'+
+    '</div>';
+  var tabs=$("#esTabs",el);
+  carteiras.forEach(function(c,i){
+    var b=document.createElement("button");
+    b.className="btn sm "+(i===atual?"turq":"ghost"); b.textContent=c;
+    b.onclick=function(){ atual=i;
+      $$("button",tabs).forEach(function(x,j){ x.className="btn sm "+(j===atual?"turq":"ghost"); });
+      render(); };
+    tabs.appendChild(b);
+  });
+  function render(){
+    var rows=dados[carteiras[atual]];
+    $("#esTitulo",el).textContent=carteiras[atual];
+    var tb=$("#esRows",el);
+    tb.innerHTML=rows.map(function(r,i){
+      return '<tr><td><input type="text" data-i="'+i+'" data-k="ativo" value="'+esc(r.ativo)+'" placeholder="Ticker / fundo"></td>'+
+      '<td><input type="text" data-i="'+i+'" data-k="classe" value="'+esc(r.classe)+'"></td>'+
+      '<td><input type="number" step="0.1" data-i="'+i+'" data-k="peso" value="'+esc(r.peso)+'"></td>'+
+      '<td><button class="del" data-del="'+i+'" aria-label="Remover">×</button></td></tr>';
+    }).join("");
+    $$("input",tb).forEach(function(inp){ inp.oninput=function(){
+      rows[+inp.dataset.i][inp.dataset.k]=inp.value; resumo(); }; });
+    $$("[data-del]",tb).forEach(function(b){ b.onclick=function(){
+      if(rows.length>1){ rows.splice(+b.dataset.del,1); render(); } }; });
+    resumo();
+  }
+  function resumo(){
+    var rows=dados[carteiras[atual]].filter(function(r){return num(r.peso)>0;});
+    var total=rows.reduce(function(a,r){return a+num(r.peso);},0);
+    $("#esTotal",el).textContent="Peso total: "+fmt(total,1)+"%"+
+      (total>0&&Math.abs(total-100)>0.5?" — ajuste para fechar em 100%.":total===100?" ✓":"");
+    if(!rows.length){ $("#esOut",el).innerHTML='<p class="note">Preencha os pesos para ver a alocação.</p>'; return; }
+    var porClasse={};
+    rows.forEach(function(r){ porClasse[r.classe||"Sem classe"]=(porClasse[r.classe||"Sem classe"]||0)+num(r.peso); });
+    var classes=Object.keys(porClasse).sort(function(a,b){return porClasse[b]-porClasse[a];});
+    var max=Math.max.apply(null,classes.map(function(c){return porClasse[c];}));
+    var maior=rows.slice().sort(function(a,b){return num(b.peso)-num(a.peso);})[0];
+    $("#esOut",el).innerHTML=
+      classes.map(function(c){ return barRow(c,porClasse[c],max,pct(porClasse[c]/total*100,1)); }).join("")+
+      '<div class="metric-grid" style="margin-top:14px">'+
+        metric("Ativos",String(rows.length))+metric("Classes",String(classes.length))+
+        metric("Maior posição",pct(num(maior.peso)/total*100,1))+'</div>'+
+      '<p class="note" style="margin-top:10px">Maior posição: '+esc(maior.ativo||"—")+'. Desempenho, risco e correlação entram quando a composição oficial for carregada.</p>';
+  }
+  $("#esAdd",el).onclick=function(){ dados[carteiras[atual]].push({ativo:"",classe:"",peso:""}); render(); };
+  $("#esCsv",el).onclick=function(){
+    var rows=dados[carteiras[atual]];
+    var csv="ativo;classe;peso\n"+rows.map(function(r){
+      return [r.ativo,r.classe,r.peso].join(";"); }).join("\n");
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));
+    a.download=carteiras[atual].toLowerCase().replace(/[^a-z0-9]+/g,"-")+".csv";
+    a.click(); URL.revokeObjectURL(a.href);
+  };
+  render();
+})();
+
+/* ================= RENDA FIXA ================= */
+(function(){
+  var el = $("#tool-renda-fixa");
+  function formHtml(p, titulo){
+    return '<div class="card"><h3>'+titulo+'</h3>'+
+      '<label class="f">Valor (R$)<input type="number" id="'+p+'Valor" value="50000" min="0"></label>'+
+      '<label class="f">Prazo até o vencimento (dias)<input type="number" id="'+p+'Dias" value="720" min="1"></label>'+
+      '<label class="f">Indexador<select id="'+p+'Idx">'+
+        '<option value="cdi">% do CDI</option><option value="selic">% da Selic</option>'+
+        '<option value="ipca">IPCA + taxa</option><option value="pre">Prefixado</option></select></label>'+
+      '<label class="f">Taxa (ex.: 110 para 110% do CDI; 6,5 para IPCA+6,5%)<input type="number" step="0.01" id="'+p+'Taxa" value="100"></label>'+
+      '<label class="f">Isento de IR? (LCI/LCA/CRI/CRA)<select id="'+p+'Isento">'+
+        '<option value="0">Não</option><option value="1">Sim</option></select></label></div>';
+  }
+  el.innerHTML =
+    secHead("Calculadora de renda fixa", "Título atual × novo título: projeta o valor líquido no vencimento com IR regressivo e IOF, usando CDI de "+pct(CDI)+", Selic de "+pct(SELIC)+" e IPCA de "+pct(IPCA)+" (12 meses) como premissas. Inclui a leitura de marcação a mercado do título atual.") +
+    '<div class="grid g2">'+formHtml("rfA","Título atual")+formHtml("rfB","Novo título")+'</div>'+
+    '<div class="card" style="margin-top:16px"><h3>Marcação a mercado do título atual (opcional)</h3>'+
+      '<div class="grid g2"><label class="f">Valor na curva / aplicado (R$)<input type="number" id="rfCurva" placeholder="Ex.: 52000"></label>'+
+      '<label class="f">Valor de mercado hoje (R$)<input type="number" id="rfMercado" placeholder="Ex.: 50500"></label></div>'+
+      '<button class="btn turq" id="rfRun" style="width:100%">Comparar títulos</button>'+
+      '<div id="rfOut" style="margin-top:18px"></div></div>';
+  $("#rfBTaxa",el).value="112"; $("#rfBDias",el).value="1080";
+
+  function aliquotaIR(dias){ return dias<=180?22.5:dias<=360?20:dias<=720?17.5:15; }
+  function iofPct(dias){
+    if(dias>=30) return 0;
+    var tabela=[96,93,90,86,83,80,76,73,70,66,63,60,56,53,50,46,43,40,36,33,30,26,23,20,16,13,10,6,3];
+    return tabela[Math.max(0,dias-1)]||0;
+  }
+  function taxaAnual(idx, taxa){
+    if(idx==="cdi") return CDI*taxa/100;
+    if(idx==="selic") return SELIC*taxa/100;
+    if(idx==="ipca") return ((1+IPCA/100)*(1+taxa/100)-1)*100;
+    return taxa;
+  }
+  function projeta(p){
+    var valor=num($("#"+p+"Valor",el).value), dias=Math.max(1,num($("#"+p+"Dias",el).value)),
+        idx=$("#"+p+"Idx",el).value, taxa=num($("#"+p+"Taxa",el).value),
+        isento=$("#"+p+"Isento",el).value==="1";
+    var anual=taxaAnual(idx,taxa);
+    var bruto=valor*Math.pow(1+anual/100, dias/365);
+    var lucro=bruto-valor;
+    var iof=lucro*iofPct(dias)/100;
+    var ir=isento?0:(lucro-iof)*aliquotaIR(dias)/100;
+    var liquido=bruto-iof-ir;
+    var taxaLiq=valor>0?(Math.pow(liquido/valor,365/dias)-1)*100:0;
+    return {valor:valor,dias:dias,anual:anual,bruto:bruto,lucro:lucro,iof:iof,ir:ir,
+            aliquota:isento?0:aliquotaIR(dias),liquido:liquido,taxaLiq:taxaLiq};
+  }
+  $("#rfRun",el).onclick=function(){
+    var a=projeta("rfA"), b=projeta("rfB");
+    function linha(nome, va, vb){
+      return '<tr><td>'+nome+'</td><td class="num">'+va+'</td><td class="num">'+vb+'</td></tr>';
+    }
+    var diff=b.liquido-a.liquido;
+    var vale = b.taxaLiq > a.taxaLiq + 0.05;
+    var empate = Math.abs(b.taxaLiq-a.taxaLiq) <= 0.05;
+    var curva=num($("#rfCurva",el).value), mercado=num($("#rfMercado",el).value);
+    var marcacao="";
+    if(curva>0 && mercado>0){
+      var dm=(mercado/curva-1)*100;
+      marcacao='<p class="note" style="margin-top:12px">Marcação a mercado: o título atual vale '+brl(mercado)+
+        ' contra '+brl(curva)+' na curva ('+(dm>=0?"+":"")+fmt(dm)+'%). '+
+        (dm<0?"Vender agora realiza essa diferença; segurar até o vencimento recebe a taxa contratada.":
+              "Há ganho de marcação a realizar na venda antecipada.")+'</p>';
+    }
+    $("#rfOut",el).innerHTML=
+      '<div class="verdict"><b>'+(empate?"Praticamente empatados":vale?"Trocar compensa, nas premissas informadas":"Manter o título atual compensa, nas premissas informadas")+'</b><br>'+
+      'Taxa líquida equivalente: atual '+pct(a.taxaLiq)+' a.a. × novo '+pct(b.taxaLiq)+' a.a. '+
+      'Valor líquido projetado: '+brl(a.liquido)+' × '+brl(b.liquido)+
+      (a.dias!==b.dias?' (prazos diferentes — compare pela taxa líquida anual).':' (diferença de '+brl(Math.abs(diff))+').')+'</div>'+
+      '<div class="tbl-wrap" style="margin-top:16px"><table>'+
+      '<thead><tr><th></th><th class="num">Título atual</th><th class="num">Novo título</th></tr></thead><tbody>'+
+      linha("Taxa bruta equivalente", pct(a.anual)+" a.a.", pct(b.anual)+" a.a.")+
+      linha("Prazo", a.dias+" dias", b.dias+" dias")+
+      linha("Valor bruto no vencimento", brl(a.bruto), brl(b.bruto))+
+      linha("IOF", brl(a.iof), brl(b.iof))+
+      linha("IR ("+fmt(a.aliquota,1)+"% / "+fmt(b.aliquota,1)+"%)", brl(a.ir), brl(b.ir))+
+      linha("<strong>Valor líquido</strong>", "<strong>"+brl(a.liquido)+"</strong>", "<strong>"+brl(b.liquido)+"</strong>")+
+      linha("Taxa líquida equivalente", pct(a.taxaLiq)+" a.a.", pct(b.taxaLiq)+" a.a.")+
+      '</tbody></table></div>'+marcacao+
+      '<p class="note" style="margin-top:10px">Premissas constantes de CDI, Selic e IPCA do retrato de '+SNAP.asOf+'; sem custos de corretagem/custódia e sem considerar risco de crédito do emissor nem cobertura do FGC.</p>';
+  };
+})();
+</script>
+
+<script>
+/* VFI GitHub Pages: tenta carregar data/data.json (gerado 1x ao dia pelo
+   GitHub Actions a partir de BCB, IBGE e Tesouro). Se nao existir ou
+   falhar, mantem o retrato embutido de 11/12/2026. Nunca inventa dado. */
+(function(){
+  function fmtBR(n, dec){
+    return n.toLocaleString("pt-BR", {minimumFractionDigits: dec, maximumFractionDigits: dec});
+  }
+  function setBar(msg, warn){
+    var bar = document.getElementById("vfiUpdateBar");
+    if (bar) { bar.textContent = msg; bar.style.background = warn ? "#fdf3dc" : "#dff3f2"; bar.style.color = "#241430"; }
+  }
+  function fetchedLabel(iso){
+    try { var d = new Date(iso); return d.toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit"}); }
+    catch(e){ return iso; }
+  }
+  fetch("data/data.json", {cache: "no-store"}).then(function(r){
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(function(d){
+    var sgs = d.sgs || {}, mkt = d.mercado || {}, ptax = d.ptax || {};
+    /* --- Referencias (ordem do painel: Selic, CDI, IPCA 12m, PTAX) --- */
+    var refCards = document.querySelectorAll("#tool-painel .grid.g4 .card.kpi");
+    var refs = [];
+    if (sgs["432"]) refs.push({v: fmtBR(sgs["432"].valor, 2) + "% a.a.", r: "ref. " + d.dataReferencia + " - meta em vigor"});
+    if (sgs["4389"]) refs.push({v: fmtBR(sgs["4389"].valor, 2) + "% a.a.", r: "ref. " + sgs["4389"].dataReferencia});
+    if (sgs["13522"]) refs.push({v: fmtBR(sgs["13522"].valor, 2) + "%", r: "ref. " + sgs["13522"].dataReferencia});
+    if (ptax.fechamento) refs.push({v: "R$ " + fmtBR(ptax.fechamento.cotacaoVenda, 4), r: "ref. " + ptax.dataReferencia + " - Fechamento PTAX"});
+    refCards.forEach(function(card, i){
+      if (!refs[i]) return;
+      var val = card.querySelector(".val"), ref = card.querySelector(".ref");
+      if (val) val.textContent = refs[i].v;
+      if (ref) ref.textContent = refs[i].r;
+    });
+    /* --- Mercado (ordem: Ibovespa, S&P 500, Dolar, Ouro, Brent) --- */
+    var mercCards = document.querySelectorAll("#tool-painel .grid.g5 .card.kpi");
+    var order = [["^BVSP", function(v){ return fmtBR(v, 0) + " pts"; }],
+                 ["^GSPC", function(v){ return fmtBR(v, 0) + " pts"; }],
+                 ["BRL=X", function(v){ return "R$ " + fmtBR(v, 2); }],
+                 ["GC=F",  function(v){ return "US$ " + fmtBR(v, 0) + "/oz"; }],
+                 ["BZ=F",  function(v){ return "US$ " + fmtBR(v, 2) + "/bbl"; }]];
+    var dias = order.map(function(o){ var a = mkt[o[0]]; return a && typeof a.variacaoDiaPct === "number" ? Math.abs(a.variacaoDiaPct) : 0; });
+    var maxDia = Math.max.apply(null, dias.concat([0.01]));
+    mercCards.forEach(function(card, i){
+      if (!order[i]) return;
+      var a = mkt[order[i][0]];
+      if (!a) return;
+      var val = card.querySelector(".val");
+      if (val) val.textContent = order[i][1](a.valor);
+      var chg = card.querySelector(".up, .down");
+      if (chg && typeof a.variacaoDiaPct === "number") {
+        chg.className = a.variacaoDiaPct >= 0 ? "up" : "down";
+        chg.textContent = (a.variacaoDiaPct >= 0 ? "+" : "") + fmtBR(a.variacaoDiaPct, 2) + "% no dia";
+      }
+      var bar = card.querySelector(".bar-fill");
+      if (bar && typeof a.variacaoDiaPct === "number") {
+        bar.style.width = (Math.abs(a.variacaoDiaPct) / maxDia * 100) + "%";
+        bar.style.background = a.variacaoDiaPct >= 0 ? "var(--up)" : "var(--down)";
+      }
+    });
+    /* --- Retrato / banner --- */
+    var headSpan = document.querySelector("#headMeta span");
+    if (headSpan && /Retrato de/.test(headSpan.textContent)) headSpan.textContent = "Retrato de " + d.dataReferencia + " - atualizado " + fetchedLabel(d.fetchedAt);
+    var warn = (d.errors && d.errors.length) ? " Atencao: " + d.errors.length + " fonte(s) falharam nesta coleta; os valores anteriores foram mantidos (ver data.json)." : "";
+    var tes = (d.tesouro && d.tesouro.dataBase) ? " Tesouro: pregao de " + d.tesouro.dataBase + "." : "";
+    setBar("Dados atualizados em " + fetchedLabel(d.fetchedAt) + " (Brasilia). Fontes: BCB SGS, BCB Olinda (PTAX), IBGE SIDRA, Tesouro Transparente e Yahoo Finance (fallback)." + tes + warn, !!(d.errors && d.errors.length));
+  }).catch(function(){
+    setBar("Mostrando o retrato embutido de 11/12/2026. A atualizacao diaria comeca depois da primeira execucao do GitHub Actions (ver README.md).", true);
+  });
+})();
+</script>
+
+</body>
+</html>
