@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>VFI — Fontes de Dados Oficiais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1f6; --surface:#ffffff; --surface2:#efe9f2; --ink:#241423; --muted:#6b5a6d;
+  --plum:#4a154b; --plum2:#6d1f63; --turq:#0e9a8b; --turq-soft:#dff5f1;
+  --line:#ddd0de; --amber:#9a6206; --amber-bg:#fdf3dc; --red:#9b2c2c; --red-bg:#fdecec;
+  --green:#0b6e4f; --green-bg:#e2f4ec; --blue-bg:#e6eefc; --blue:#2456a6;
+  --shadow:0 10px 30px rgba(74,21,75,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#171017;--surface:#221722;--surface2:#2b1d2c;--ink:#f3eaf3;--muted:#c3aec2;--plum:#d8a7d8;--plum2:#e8c4e8;--turq:#2dd4bf;--turq-soft:#123b36;--line:#463046;--amber:#f2c14e;--amber-bg:#3a2d10;--red:#f3a3a3;--red-bg:#3d1a1a;--green:#7ee2b8;--green-bg:#123528;--blue-bg:#1c2c4a;--blue:#a9c6f5;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--turq);text-underline-offset:3px;overflow-wrap:anywhere}
+button,input,select{min-height:40px;font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 72px}
+.hero{background:linear-gradient(135deg,#38103c 0%,#4a154b 55%,#0b5e55 130%);color:#fff;margin:0 0 28px}
+.hero-in{max-width:1180px;margin:0 auto;padding:44px 20px 36px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8ef0df;font-weight:700}
+h1{font-family:"Libre Baskerville",Georgia,serif;font-size:clamp(32px,5.4vw,56px);line-height:1.08;margin:12px 0 14px;font-weight:700;max-width:900px}
+.lede{font-size:clamp(16px,2vw,20px);color:#f0e2f0;max-width:880px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pill{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;font-size:13px;color:#fff;background:rgba(255,255,255,.08)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+nav.toc a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+nav.toc a:hover{border-color:var(--turq)}
+section{margin:40px 0}
+h2{font-family:"Libre Baskerville",Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin:0 0 8px;color:var(--plum)}
+h3{font-size:18px;margin:0 0 6px}
+.sub{color:var(--muted);max-width:860px;margin:0 0 18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.card p{margin:6px 0;color:var(--muted)}
+.big{font-family:"Libre Baskerville",serif;font-size:34px;color:var(--plum);line-height:1}
+.verdict{border-left:6px solid var(--turq);background:var(--surface);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
+.verdict p{margin:8px 0}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 10px;vertical-align:middle}
+.t-now{background:var(--green-bg);color:var(--green)} .t-fb{background:var(--blue-bg);color:var(--blue)}
+.t-check{background:var(--amber-bg);color:var(--amber)} .t-no{background:var(--red-bg);color:var(--red)}
+.alert{background:var(--amber-bg);border:1px solid var(--amber);border-radius:14px;padding:18px 20px}
+.alert h3{color:var(--amber)}
+ul{margin:8px 0;padding-left:20px} li{margin:5px 0}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px}
+th{background:var(--surface2);color:var(--plum)}
+tr:last-child td{border-bottom:none}
+code,.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;overflow-wrap:anywhere}
+.codeblock{background:#1d1020;color:#f3e8f3;border-radius:12px;padding:14px 16px;margin:10px 0;overflow-wrap:anywhere}
+.codeblock code{color:#a7f3e8}
+.copybtn{margin-top:8px;background:var(--plum);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
+@media (prefers-color-scheme:dark){.copybtn{background:#5b2a5e}}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center}
+.controls input[type=search]{flex:1 1 260px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+@media (prefers-color-scheme:dark){.chip[aria-pressed=true]{background:#5b2a5e}}
+.src{display:flex;flex-direction:column;gap:8px}
+.src p{font-size:14.5px}
+.src .meta{font-size:13px;color:var(--muted)}
+.src details{border-top:1px dashed var(--line);padding-top:8px}
+.src summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center;color:var(--plum)}
+.count{color:var(--muted);font-weight:600}
+.archbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.arch-detail h3{font-family:"Libre Baskerville",serif;font-size:24px;color:var(--plum)}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:8px 16px;margin-top:12px}
+.kv dt{font-weight:800;color:var(--plum)} .kv dd{margin:0;color:var(--muted)}
+.ptax{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.ptax .card{text-align:center;padding:16px 10px}
+.ptax .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:17px;color:var(--plum)}
+.ptax .l{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.steps{counter-reset:step}
+.step{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.step::before{counter-increment:step;content:counter(step);flex:0 0 38px;height:38px;border-radius:50%;background:var(--turq);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}
+.step p{margin:4px 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:var(--muted);font-size:14px}
+.small{font-size:13.5px;color:var(--muted)}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}.ptax{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}.kv dt{margin-top:8px}
+  table,thead,tbody,tr,th,td{display:block;width:100%}
+  thead{display:none}
+  tr{border-bottom:2px solid var(--line);padding:8px 0}
+  td{border-bottom:none;padding:6px 14px}
+  td::before{content:attr(data-l) ": ";font-weight:800;color:var(--plum)}
+  .ptax{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div style="max-width:1180px;margin:0 auto;padding:14px 20px 0;font-size:14px"><a href="index.html">&larr; Portal VFI</a> &middot; <a href="data/data.json">Dados brutos (data.json)</a> &middot; <span>Atualizado 1x ao dia pelo GitHub Actions &mdash; ver README.md</span></div>
+<header class="hero"><div class="hero-in">
+  <div class="eyebrow">VFI · Vamos Falar de Investimentos</div>
+  <h1>Fontes de dados oficiais, gratuitas e sem manipulação</h1>
+  <p class="lede">Análise completa de onde cada página do setor pega os dados — e de quais acessos o VFI pode usar direto da fonte primária para se tornar, ele mesmo, referência de busca.</p>
+  <div class="hero-meta">
+    <span class="pill">Verificado na web em 11/12/2026</span>
+    <span class="pill">37 fontes analisadas</span>
+    <span class="pill">Preços citados: dez/2026 — reconfirmar antes de orçamentar</span>
+  </div>
+</div></header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Nesta página">
+  <a href="#veredito">Veredito</a><a href="#correcoes">Correções</a><a href="#arquitetura">Arquitetura por aba</a>
+  <a href="#catalogo">Catálogo de fontes</a><a href="#endpoints">Endpoints verificados</a><a href="#sgs">Séries SGS</a>
+  <a href="#regras">Regras de referência</a><a href="#lacunas">O que não existe grátis</a><a href="#abertas">Perguntas abertas</a>
+</nav>
+
+<section id="veredito">
+  <h2>O veredito</h2>
+  <div class="verdict">
+    <p><strong>O VFI consegue ser construído quase só com fontes primárias oficiais gratuitas</strong> — BCB (SGS + Olinda), IBGE/SIDRA, CVM, Tesouro Transparente, B3/COTAHIST (com restrição) e FGV via SGS/Ipeadata — <strong>sem pagar nada</strong> por macro, inflação, câmbio, Tesouro, fundos e histórico de preços.</p>
+    <p><strong>Arquitetura em uma frase:</strong> primária oficial para tudo que é número “fato” (juros, inflação, câmbio, Tesouro, fundos, preços históricos); <strong>brapi</strong> (grátis, 1.000 req/mês) ou <strong>bolsai</strong> (grátis, 200 req/dia) só como fallback/conveniência para cotação do dia e fundamentos calculados, sempre cruzando preço com COTAHIST/CVM e macro com SGS; <strong>nunca</strong> Fundamentus, Status Invest, Investidor10, Funds Explorer, Clube FII, Yahoo, Investing, TradingView ou Google Finance como fonte de ingestão; Bloomberg, Refinitiv, Economatica, Quantum e Morningstar ficam fora do orçamento gratuito.</p>
+  </div>
+  <div class="grid g4" style="margin-top:16px">
+    <div class="card"><div class="big">9</div><h3>Usar agora</h3><p>BCB SGS, BCB Olinda, BCB Dados Abertos, IBGE SIDRA, CVM, Tesouro, B3 COTAHIST*, FGV via SGS/Ipeadata e CoinGecko (se tiver cripto).</p></div>
+    <div class="card"><div class="big">5</div><h3>Fallback</h3><p>brapi, bolsai, Dados B3, Mais Retorno e Binance (cripto).</p></div>
+    <div class="card"><div class="big">13</div><h3>Só conferir</h3><p>Portais sem API oficial gratuita — conferência visual, nunca ingestão.</p></div>
+    <div class="card"><div class="big">10</div><h3>Não usar (grátis)</h3><p>Pagos, institucionais ou focados nos EUA sem licença de exibição.</p></div>
+  </div>
+  <p class="small">* COTAHIST com restrição jurídica — ver seção de lacunas. “Verificado ao vivo” = endpoint/página aberto e devolvendo dados em 11/12/2026. “Índice” = documentação oficial ou resultado de busca lido, não reaberto ao vivo.</p>
+</section>
+
+<section id="correcoes">
+  <h2>Correções importantes à lista inicial</h2>
+  <p class="sub">Verificadas ao vivo em 11/12/2026. São exatamente o tipo de erro que um portal de referência não pode reproduzir.</p>
+  <div class="grid g2">
+    <div class="card"><h3>IGP-DI é SGS 190 — não 226</h3><p>Ao vivo: 01/11/2026 = <strong>1,70%</strong>. O código <strong>226 é a TR</strong> (10/12/2026 = 0,1440%, com <code>dataFim</code> 10/01/2027).</p></div>
+    <div class="card"><h3>Selic 432 = meta do Copom</h3><p>Devolve até datas futuras (23–27/01/2027 = 13,75%), porque a meta vale até a próxima reunião. Selic efetiva diária é a série <strong>11</strong> (0,050788%/dia em 08–10/12/2026). Catálogos de terceiros trocam rótulos de 1178/4389 — confiar no buscador de séries do SGS.</p></div>
+    <div class="card"><h3>CDI mensal oficial direto é 4391</h3><p>Ao vivo: nov/2026 = <strong>0,97%</strong>; dez parcial = 0,41%. O CDI diário é 12; compor o mês a partir de 12 deve bater com 4391 — é o cruzamento recomendado.</p></div>
+    <div class="card"><h3>Poupança 195 confirmada</h3><p>Rendimento do período (10/12/2026 = 0,6447%, <code>dataFim</code> 10/01/2027), apesar de catálogo secundário rotulá-la como “saldo total”.</p></div>
+    <div class="card"><h3>PTAX tem 5 boletins — e existe</h3><p><code>CotacaoMoedaDia</code> devolve Abertura + 3 Intermediários + Fechamento PTAX. <code>CotacaoDolarDia</code> devolve só o fechamento.</p></div>
+    <div class="card"><h3>Portal de Finanças não é fonte</h3><p>É agregador editorial com metodologia transparente: republica BCB/IBGE e lança manualmente o que não tem dados abertos (decêndios FGV, FIPE, CUB). Sem API. O VFI replica o cálculo a partir do SGS e usa o portal só para conferir.</p></div>
+  </div>
+</section>
+
+<section id="arquitetura">
+  <h2>Arquitetura recomendada por aba do VFI</h2>
+  <p class="sub">Para cada aba: a primária gratuita, o que o VFI calcula por conta própria, o fallback — e o que não usar.</p>
+  <div class="archbtns" id="archBtns" role="group" aria-label="Abas do VFI"></div>
+  <div class="card arch-detail" id="archDetail"></div>
+</section>
+
+<section id="catalogo">
+  <h2>Catálogo completo de fontes</h2>
+  <p class="sub">Busque por nome ou dado (ex.: “debêntures”, “P/L”, “FIIs”) e filtre pela prioridade. Cada ficha diz se é primária ou agregadora, se há API gratuita, limites, licença e a recomendação.</p>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar fonte ou dado…" aria-label="Buscar fonte ou dado">
+  </div>
+  <div class="controls" id="filters" role="group" aria-label="Filtrar por prioridade">
+    <button class="chip" data-f="all" aria-pressed="true">Todas</button>
+    <button class="chip" data-f="now" aria-pressed="false">Usar agora</button>
+    <button class="chip" data-f="fb" aria-pressed="false">Fallback</button>
+    <button class="chip" data-f="check" aria-pressed="false">Só conferir</button>
+    <button class="chip" data-f="no" aria-pressed="false">Não usar</button>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid g2" id="srcGrid"></div>
+  <p class="small" id="empty" hidden>Nenhuma fonte encontrada para essa busca.</p>
+</section>
+
+<section id="endpoints">
+  <h2>Endpoints verificados ao vivo (11/12/2026)</h2>
+  <p class="sub">Estes endereços foram abertos e devolveram dados. Toque em “Copiar” para usar no código do VFI. Datas do Olinda vão no formato MM-DD-AAAA, entre aspas simples, via alias <code>@</code>.</p>
+  <div class="grid g2" id="epGrid"></div>
+
+  <h3 style="margin-top:28px">PTAX — os 5 boletins de 10/12/2026 (compra / venda)</h3>
+  <div class="ptax">
+    <div class="card"><div class="l">Abertura</div><div class="v">5,71140<br>5,71200</div></div>
+    <div class="card"><div class="l">Intermediário</div><div class="v">5,73010<br>5,73070</div></div>
+    <div class="card"><div class="l">Intermediário</div><div class="v">5,74630<br>5,74690</div></div>
+    <div class="card"><div class="l">Intermediário</div><div class="v">5,74750<br>5,74810</div></div>
+    <div class="card"><div class="l">Fechamento PTAX</div><div class="v">5,73380<br>5,73440</div></div>
+  </div>
+  <p class="small">Fonte: Banco Central do Brasil — PTAX (Olinda), <code>CotacaoMoedaDia</code> USD, 10/12/2026. Campos: <code>paridadeCompra/Venda</code>, <code>cotacaoCompra/Venda</code>, <code>dataHoraCotacao</code>, <code>tipoBoletim</code>. O fechamento foi às 13:06:31.</p>
+</section>
+
+<section id="sgs">
+  <h2>Séries do BCB/SGS — códigos para usar</h2>
+  <p class="sub">Base: <code>https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json</code> e <code>.../dados/ultimos/{N}?formato=json</code> (N ≤ 20). Janela por datas limitada a 10 anos desde 26/03/2025. Resposta: lista de <code>{"data":"dd/mm/aaaa","valor":"..."}</code>. Cite o produtor, não só “BCB”: ex. “IPCA — IBGE, via BCB/SGS 433”.</p>
+  <table>
+    <thead><tr><th>Série</th><th>Código</th><th>Ao vivo em 11/12/2026</th></tr></thead>
+    <tbody id="sgsBody"></tbody>
+  </table>
+</section>
+
+<section id="regras">
+  <h2>Regras para o VFI ser a referência</h2>
+  <p class="sub">É isto que separa um portal que outros citam de um portal que só republica.</p>
+  <div class="grid steps">
+    <div class="step"><div><h3>Ingestão em lote + cache, nunca ao vivo por pageview</h3><p>SGS/Olinda/SIDRA/CVM/Tesouro têm limites e instabilidade (ex.: 304 sem corpo no SGS). O VFI baixa 1–2×/dia, versiona (data de referência + data de coleta) e serve do próprio banco.</p></div></div>
+    <div class="step"><div><h3>Cada número exibe produtor + série + datas</h3><p>Ex.: “IPCA — IBGE, via BCB/SGS 433, nov/2026, consultado em 11/12/2026”. É isso que faz o VFI ser referência confiável.</p></div></div>
+    <div class="step"><div><h3>Cruzamento obrigatório</h3><p>CDI 12 composto × 4391; IPCA SGS 433 × SIDRA 1737 v63; IGP-M SGS 189 × Ipeadata; PTAX fechamento × 5º boletim; preço brapi/bolsai × COTAHIST do pregão anterior; PL/cota CVM × Mais Retorno. Divergência → exibir as duas e sinalizar, nunca escolher em silêncio.</p></div></div>
+    <div class="step"><div><h3>Respeitar a licença de cada base</h3><p>BCB, CVM e Tesouro são ODbL: atribuição + share-alike — base derivada pública deve ser oferecida sob ODbL, mantendo os créditos. ANBIMA e B3 não são dados abertos: não redistribuir sem contrato.</p></div></div>
+    <div class="step"><div><h3>Não raspar portais sem API</h3><p>Fundamentus, Status Invest, Investidor10, Funds Explorer, Investing, TradingView e Google Finance: sem API, com bloqueio (403) e/ou termos que vedam redistribuição/scraping. Só conferência visual manual.</p></div></div>
+    <div class="step"><div><h3>Calcular o que ninguém entrega pronto</h3><p>Fundamentos (P/L, P/VP, DY, ROE) a partir dos balanços brutos da CVM + preço; volatilidade, beta, drawdown e VaR a partir do histórico do COTAHIST. Metodologia publicada ao lado do número.</p></div></div>
+  </div>
+</section>
+
+<section id="lacunas">
+  <h2>O que não existe grátis e oficial</h2>
+  <div class="grid g2">
+    <div class="card"><h3>API da B3 para cotações</h3><p>Não há API REST pública gratuita de cotações em tempo real/atrasadas nem de eventos corporativos. Market Data é por contrato: licença nacional de distribuição em tempo real ≈ R$ 6.000/mês por dataset (out/2026 — reconfirmar), atraso contínuo R$ 1.920, snapshot R$ 320, uso próprio tempo real R$ 3.200, mais taxas por usuário/aplicação. UP2DATA só pessoa jurídica, a partir de R$ 850,17/mês. B3 for Developers: 114 APIs B2B sob consulta.</p></div>
+    <div class="card"><h3>API gratuita da ANBIMA</h3><p>O Feed é pago/OAuth2 (grátis só para associados; não-associados de R$ 686,50 a R$ 1.830,66/mês por produto no plano Usuário Final, que proíbe distribuição). O ANBIMA Data é consulta manual dos últimos 5 dias úteis. Taxa indicativa histórica de debênture não é gratuita.</p></div>
+    <div class="card"><h3>Fundamentos já calculados</h3><p>A CVM entrega os balanços brutos (receita, lucro, PL) — não entrega P/L, P/VP, DY ou ROE. O cálculo é do VFI, com preço da B3/COTAHIST ou fallback.</p></div>
+    <div class="card"><h3>Volatilidade pronta</h3><p>Não foi localizada fonte primária gratuita com índice de volatilidade pronto para a B3 (sem equivalente público ao VIX no material pesquisado). A aba calcula: desvio-padrão dos retornos diários/log do COTAHIST (21/63/252 dias úteis), beta vs. Ibovespa, drawdown, VaR histórico.</p></div>
+  </div>
+  <div class="alert" style="margin-top:16px">
+    <h3>⚠ Restrição crítica da B3 — validar antes de lançar</h3>
+    <p>O COTAHIST é gratuito para download, mas a B3 informa que os dados são para <strong>consulta informativa</strong> e que a <strong>coleta automatizada é vedada</strong>. Ou seja: baixar e usar para conferir/calcular, sim; robô de download diário e redistribuição de cotações sem licença, não. Para exibição pública de preços, o caminho conforme é licença B3/distribuidor licenciado ou agregador licenciado. <strong>Isto precisa de validação jurídica — não é decisão só técnica.</strong></p>
+  </div>
+</section>
+
+<section id="abertas">
+  <h2>Perguntas abertas — não verificado</h2>
+  <p class="sub">Marcadas como estão: sem chute. Resolver antes de depender delas.</p>
+  <div class="card"><ul>
+    <li><strong>B3:</strong> termos exatos de uso do COTAHIST e da exibição de cotações atrasadas num portal público — o texto oficial não foi lido integralmente; validar com a B3/advogado.</li>
+    <li><strong>ANBIMA Feed:</strong> limites de requisição e contrato completo de redistribuição (Distribuição/Parceiro Feed).</li>
+    <li><strong>Clube FII CR Data:</strong> autenticação, preço e limites da API GraphQL não constavam no trecho lido — não afirmar gratuidade.</li>
+    <li><strong>IBGE/SIDRA:</strong> licença de redistribuição não localizada — não afirmar ODbL/CC sem checar os termos do IBGE.</li>
+    <li><strong>Status Invest / Funds Explorer:</strong> termos sobre scraping não localizados — não assumir permissão.</li>
+    <li><strong>CoinGecko Demo:</strong> 30 vs. 100 chamadas/min em páginas oficiais diferentes — adotar 30/min como conservador.</li>
+    <li><strong>SGS 1178:</strong> não testado ao vivo; confirmar no buscador de séries antes de usar. Códigos alternativos de poupança (25/196/204) idem.</li>
+    <li><strong>bolsai:</strong> atraso das cotações não informado no material lido.</li>
+  </ul></div>
+</section>
+
+<footer>
+  <p><strong>Como citar esta análise:</strong> VFI — Vamos Falar de Investimentos, análise de fontes de dados verificada na web em 11/12/2026. Valores “ao vivo” são os devolvidos pelos endpoints oficiais nesse dia; preços de planos são os publicados nas páginas citadas em dez/2026 e mudam.</p>
+  <p>Fontes primárias citadas: <a href="https://dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic/resource/b73edc07-bbac-430c-a2cb-b1639e605fa8">BCB Dados Abertos</a> · <a href="https://dados.cvm.gov.br/dataset/fi-cad">CVM fi-cad</a> · <a href="https://www.tesourotransparente.gov.br/temas/divida-publica-federal/tesouro-direto">Tesouro Transparente</a> · <a href="https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/">B3 COTAHIST</a> · <a href="https://www.portaldefinancas.com/metodologia">Portal de Finanças — metodologia</a> · <a href="https://brapi.dev/pricing">brapi — preços</a> · <a href="https://usebolsai.com/">bolsai</a> · <a href="https://feed.anbima.com.br/anbima-feed/">ANBIMA Feed</a></p>
+</footer>
+</div>
+
+<script>
+var ARCH=[
+ {aba:"Painel",prim:"SGS 432/4391/433/189/190 + Olinda PTAX (fechamento) + SIDRA 1737",calc:"Selic/CDI/IPCA/IGP-M/PTAX do dia e variação 12 meses",fb:"brapi / bolsai (macro)",no:"Yahoo, Investing, Google Finance (sem API/estabilidade)"},
+ {aba:"Juros",prim:"SGS 11, 12, 432, 4389, 4390, 4391, 226 (TR), 195 (poupança), 253 (TBF); Focus (Olinda) para expectativas",calc:"CDI mensal = compor a série 12 e conferir com 4391; curva via Tesouro + ANBIMA Data (manual, 5 dias)",fb:"brapi macro; Ipeadata",no:"ANBIMA Feed (pago); Portal de Finanças como ingestão"},
+ {aba:"Ações",prim:"B3 COTAHIST (histórico desde 1986, download manual) + CVM DFP/ITR (balanços)",calc:"Preço ajustado por proventos (CVM/B3); P/L, P/VP, DY, ROE, margens, ROIC a partir de DFP/ITR + preço",fb:"brapi (Pro p/ histórico) / bolsai (Pro R$ 49/mês) / Dados B3 (Pro R$ 49,90/mês)",no:"Fundamentus/Status/Investidor10 (sem API; scraping), Yahoo (instável), B3 tempo real sem licença"},
+ {aba:"Fundos",prim:"CVM: cadastro (fi-cad) + Informe Diário + CDA + Perfil Mensal + Balancete",calc:"Rentabilidade, PL, cota, volatilidade e Sharpe do Informe Diário; composição da CDA",fb:"Mais Retorno API Free (500 créditos/mês) p/ cotas/carteira/risco prontos; brapi/bolsai",no:"Morningstar, Quantum, Economatica (pagos)"},
+ {aba:"FIIs",prim:"CVM: cadastro + Informe Diário + Informe Mensal/Trimestral/Anual de FII + COTAHIST (preço da cota)",calc:"DY = rendimentos 12 m / preço; P/VP = preço / VP por cota (informe FII); vacância só no informe gerencial",fb:"bolsai (400+ FIIs, DY/P/VP/vacância) / brapi FII",no:"Funds Explorer/Clube FII como ingestão (sem API pública gratuita confirmada)"},
+ {aba:"Crédito",prim:"ANBIMA Data (manual, 5 dias: taxa indicativa, PU, duration, Z-spread) + debentures.com.br/SND (características, agenda, Lei 12.431) + CVM ofertas RCVM 160",calc:"Comparar debênture vs. NTN-B/CDI; spread",fb:"ANBIMA Feed (pago) quando houver orçamento; Economatica Renda Fixa (sob consulta)",no:"—"},
+ {aba:"Volatilidade",prim:"Nenhuma primária pronta gratuita localizada — calcular a partir do COTAHIST",calc:"Vol realizada (21/63/252 d.u.), beta vs. Ibovespa, drawdown, VaR histórico",fb:"bolsai (vol/beta/drawdown 12 m prontos) / brapi",no:"“Volatilidade” de portais sem metodologia"},
+ {aba:"Renda Fixa",prim:"Tesouro Transparente CSV (taxas/PUs da manhã, desde 2004) + SGS (Selic/CDI/IPCA) + ANBIMA Data (5 dias, títulos públicos)",calc:"Curva a partir das taxas do Tesouro por vencimento; marcação pelo PU do Tesouro",fb:"brapi /api/v2/treasury / bolsai Tesouro",no:"ANBIMA Feed (pago) para curva ETTJ histórica"}
+];
+var archBtns=document.getElementById('archBtns'),archDetail=document.getElementById('archDetail');
+function showArch(i){
+  var a=ARCH[i];
+  archDetail.innerHTML='<h3>'+a.aba+'</h3><dl class="kv"><dt>Primária (grátis)</dt><dd>'+a.prim+'</dd><dt>Cálculo do VFI</dt><dd>'+a.calc+'</dd><dt>Fallback</dt><dd>'+a.fb+'</dd><dt>Não usar</dt><dd>'+a.no+'</dd></dl>';
+  Array.prototype.forEach.call(archBtns.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
+}
+ARCH.forEach(function(a,i){var b=document.createElement('button');b.className='chip';b.textContent=a.aba;b.setAttribute('aria-pressed','false');b.onclick=function(){showArch(i)};archBtns.appendChild(b)});
+showArch(0);
+
+var SRC=[
+{n:"BCB SGS",p:"now",t:"Primária (distribui IBGE, FGV e B3)",d:"Selic, CDI, IPCA, IGP-M, IGP-DI, TR, poupança, TBF, INPC, IPCA-15",api:"API pública gratuita, sem chave, JSON/CSV. Janela ≤ 10 anos; ultimos/N com N ≤ 20.",lic:"ODbL. Citar produtor + série + data de referência.",v:"Usar agora — macro, juros e inflação. Verificado ao vivo.",u:"https://dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic/resource/b73edc07-bbac-430c-a2cb-b1639e605fa8"},
+{n:"BCB Olinda OData (PTAX + Focus)",p:"now",t:"Primária",d:"PTAX com 5 boletins/dia, moedas, expectativas Focus (IPCA, Selic)",api:"OData/JSON gratuito, sem cadastro/token. Base olinda.bcb.gov.br/olinda/servico. No Focus, filtrar baseCalculo (0 ou 1) senão cada data vem duplicada.",lic:"ODbL. Citar boletim e data-hora da cotação.",v:"Usar agora — câmbio e expectativas. Verificado ao vivo.",u:"https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='12-10-2026'&$format=json"},
+{n:"BCB Dados Abertos",p:"now",t:"Primária (catálogo CKAN)",d:"Catálogo de SGS, Olinda e demais conjuntos do BCB",api:"CKAN sem chave para leitura pública; os dados são as APIs SGS/Olinda.",lic:"ODbL nos recursos.",v:"Usar agora — porta de entrada e descoberta de conjuntos.",u:"https://dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic/resource/b73edc07-bbac-430c-a2cb-b1639e605fa8"},
+{n:"IBGE SIDRA (1737/1736)",p:"now",t:"Primária (IBGE)",d:"IPCA e INPC detalhados: variação mensal (1737 v63), número-índice (2266), acumulada 12 m (2265); INPC na tabela 1736 v44; grupos na 7060, IPCA-15 na 7062",api:"JSON gratuito, sem chave (apisidra.ibge.gov.br e servicodados.ibge.gov.br). Primeira linha do retorno clássico é cabeçalho.",lic:"Licença de redistribuição não localizada — não afirmar ODbL/CC.",v:"Usar agora — primária de inflação detalhada; cruzar com SGS 433. Verificado ao vivo (set 0,82; out 0,14; nov 0,36).",u:"https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%203"},
+{n:"CVM Dados Abertos",p:"now",t:"Primária regulatória",d:"Cadastro de fundos, Informe Diário (PL, cota, captações, resgates, cotistas), CDA (carteira), balancetes, informes de FII, DFP/ITR de companhias, ofertas públicas, participantes",api:"É API de catálogo (CKAN), não de consulta: baixa-se o arquivo CSV/TXT em ZIP por ano/mês. Sem chave. Não entrega indicador calculado.",lic:"ODbL por dataset (share-alike em base derivada pública).",v:"Usar agora — primária de Fundos, FIIs e fundamentos brutos. Ingestão em lote diária/semanal.",u:"https://dados.cvm.gov.br/dataset/fi-cad"},
+{n:"Tesouro Transparente / Tesouro Direto",p:"now",t:"Primária (Tesouro Nacional)",d:"Taxas e PUs de compra/venda da manhã por título (Selic, Prefixado, IPCA+, Renda+, Educa+), desde 2004; vendas, resgates, estoque, investidores",api:"CSV via CKAN, sem chave, atualização diária. Resolver a URL do CSV via package_show (timestamp dinâmico). Não traz fechamento/intradiário.",lic:"ODbL.",v:"Usar agora — primária de Renda Fixa pública.",u:"https://www.tesourotransparente.gov.br/temas/divida-publica-federal/tesouro-direto"},
+{n:"B3 COTAHIST",p:"now",t:"Primária de preços (com restrição)",d:"Histórico diário desde 1986: abertura/mínima/média/máxima/fechamento, nº de negócios e volume. Sem ajuste por proventos/inflação.",api:"Download gratuito (ZIP/TXT largura fixa, anual/mensal/diário). Não há API REST pública gratuita de cotações.",lic:"Consulta informativa; coleta automatizada vedada; redistribuir tempo real/atrasado exige licença. Validar juridicamente.",v:"Usar agora com restrição — baixar manual, calcular, conferir; não montar robô nem redistribuir sem licença.",u:"https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/"},
+{n:"FGV/IBRE via SGS + Ipeadata",p:"now",t:"Primária (FGV calcula; BCB/Ipea distribuem)",d:"IGP-M (SGS 189) e IGP-DI (SGS 190); Ipeadata IGP12_IGPMG12 / IGP12_IGPDIG12",api:"Sem API pública gratuita própria da FGV localizada. Ingestão via SGS; Ipeadata como cruzamento.",lic:"Citar “FGV IBRE — IGP-M, mês/ano” indicando o canal.",v:"Usar agora — via BCB é grátis e oficial.",u:"https://www.ipeadata.gov.br/series/IGP12_IGPMG12?limit=120"},
+{n:"CoinGecko",p:"now",t:"Agregadora de cripto (multi-exchange)",d:"Preço, market cap, volume e histórico de 14.000+ criptoativos",api:"Demo grátis: 10.000 créditos/mês, 30–100 chamadas/min (adotar 30/min), 1 ano de histórico diário. Atribuição obrigatória “Powered by CoinGecko”; sem revenda. Pago a partir de US$ 35/mês.",lic:"Termos próprios + atribuição.",v:"Usar agora se o VFI tiver cripto — primária de exibição (agregado).",u:"https://www.coingecko.com/en/api/acquisition/entry-plans?locale=sv"},
+{n:"brapi.dev",p:"fb",t:"Agregadora BR (CVM, BCB, Tesouro, arquivos B3)",d:"Ações/FIIs/ETFs/BDRs/índices, dividendos/JCP, fundamentos, Tesouro, macro, PTAX, opções/futuros (Pro), cripto",api:"REST/JSON com token Bearer. Grátis: 1.000 req/mês, 1 ativo/req, histórico até 3 meses, atraso 30 min. Startup R$ 119,99/mês; Pro R$ 139,99/mês; Business R$ 1.399,99/mês.",lic:"Termos próprios; não é distribuidora licenciada da B3, sem SLA, não é tempo real.",v:"Melhor fallback BR — cotação do dia e validação de fundamentos; cruzar com COTAHIST.",u:"https://brapi.dev/pricing"},
+{n:"bolsai (usebolsai.com)",p:"fb",t:"Agregadora BR (B3, CVM, BCB, Tesouro)",d:"27+ indicadores fundamentalistas TTM, 350+ ações, 400+ FIIs, Tesouro, macro/Focus, PTAX desde 1994, vol/beta/drawdown",api:"REST/JSON. Grátis: 200 req/dia, sem cartão. Pro R$ 49/mês (10.000/dia, 40 anos de preços ajustados); Enterprise R$ 199/mês. Atraso não informado.",lic:"Termos próprios; mesma ressalva B3 para redistribuição.",v:"Fallback nº 2 — e melhor custo-benefício se um dia pagar algo.",u:"https://usebolsai.com/"},
+{n:"Dados B3 (dadosb3.com)",p:"fb",t:"Independente (COTAHIST + CVM desde 2010)",d:"Preços fim de dia e demonstrações com metodologia publicada e link até a linha do documento CVM",api:"Sem chave: 60 consultas/hora e 150/dia por IP; chave grátis 200/dia; Pro R$ 49,90/mês (10.000/dia + base CSV).",lic:"Termos próprios.",v:"Fallback útil e barato para fundamentos rastreáveis — cruzar com a CVM.",u:"https://dadosb3.com/fontes-abertas?lang=en"},
+{n:"Mais Retorno (API)",p:"fb",t:"Agregadora (CVM e mercado)",d:"~68 mil fundos, ações, FIIs, ETFs, renda fixa, índices, cripto; composição, Sharpe, volatilidade, classificação CVM/ANBIMA; dados até D-1",api:"Free: 500 créditos/mês, 1 ano de histórico. Basic R$ 99/mês; Starter R$ 349; Growth R$ 749; Enterprise sob consulta. 15 req/s.",lic:"Termos próprios.",v:"Melhor fallback para a aba Fundos; o Free valida, não alimenta o portal inteiro.",u:"https://pages.maisretorno.com/api/"},
+{n:"Binance API",p:"fb",t:"Exchange (uma só venue)",d:"Ticker, klines, order book e trades de cripto; WebSocket público",api:"Market data público sem chave; limite por peso de 6.000/min por IP. É o preço da Binance, não do mercado.",lic:"Termos da exchange.",v:"Fallback de cripto — cruzamento/venue, nunca “o preço do bitcoin”.",u:"https://coinmarketcap.com/academy/article/best-free-crypto-api-in-2026-free-tier-comparison"},
+{n:"Portal de Finanças",p:"check",t:"Agregadora/editorial",d:"CDI mensal/anual/acumulado (1986–2026), Selic, IPCA/IGP-M, TR, poupança, PTAX, calculadoras",api:"Sem API documentada. Metodologia: BCB/IBGE consultados automaticamente várias vezes ao dia; FGV/FIPE/CUB por lançamento manual.",lic:"Sem licença de dados abertos publicada; citar a primária.",v:"Só conferir — replicar o cálculo a partir do SGS (nov/2026: CDI 0,9694%, bate com 4391).",u:"https://www.portaldefinancas.com/juros/cdi/mensal"},
+{n:"ANBIMA Data",p:"check",t:"Primária de precificação (consulta)",d:"Preços de marcação a mercado: títulos públicos, debêntures, CRI/CRA, fundos, IMA/IHFA/IDA/IDkA; Z-spread de debêntures",api:"Gratuito, só consulta manual, últimos 5 dias úteis, com download de planilha nessa janela. Histórico maior exige Feed ou ser associado.",lic:"Sem licença aberta.",v:"Só conferir — conferência manual de Renda Fixa/Crédito.",u:"https://www.anbima.com.br/pt_br/noticias/anbima-data-agora-conta-com-visualizacao-em-tempo-real-das-principais-referencia-de-mercado-para-os-titulos-publicos.htm"},
+{n:"Debentures.com.br (SND/B3)",p:"check",t:"Primária de cadastro/registro",d:"Características da emissão (indexador, taxa, vencimento, garantia, agente fiduciário, Lei 12.431), agenda de eventos, negócios do secundário",api:"Portal de consulta, sem API pública localizada. Taxa indicativa/PU/duration/Z-spread são da ANBIMA, não do SND.",lic:"Sem licença aberta localizada.",v:"Só conferir — características e agenda; preço vem da ANBIMA.",u:"https://www.debentures.com.br/processodeemissao/comoparticipar_f.asp"},
+{n:"dadosdemercado.com.br",p:"check",t:"Agregadora BR (CVM, B3, BCB, Tesouro)",d:"Empresas, balanços, indicadores (P/L, P/VP, ROE, ROIC, DY), cotações, FIIs, fundos, títulos públicos, macro, Focus, ETTJ, notícias",api:"REST/JSON com token Bearer, mas preço/limites não públicos — contato comercial. Sem plano gratuito informado.",lic:"Não descrita na documentação pública lida.",v:"Só conferir (site) / avaliar comercialmente. Não é ingestão gratuita.",u:"https://api.dadosdemercado.com.br/acoes/b3sa3"},
+{n:"Clube FII (CR Data)",p:"check",t:"Portal de FIIs + API GraphQL documentada",d:"CRI/CRA/debêntures (preço, taxa, duration, PU_PAR), dados de FII (gestor, ABL, IFIX), relatórios gerenciais",api:"GraphQL documentada; preço, autenticação e limites não confirmados — não afirmar gratuidade.",lic:"A confirmar na doc completa/condições comerciais.",v:"Só conferir / avaliar — única com CRI/CRA estruturado por instrumento.",u:"https://www.clubefii.com.br/cr-data-api-doc"},
+{n:"Yahoo Finance / yfinance",p:"check",t:"Agregadora global, sem API oficial",d:"Cotações .SA, histórico, dividendos (só data ex), fundamentos de BR frequentemente incompletos",api:"Endpoints internos não oficiais; uso pessoal nos termos; relatos de 429/bloqueio e dados vazios para B3 em 2025–2026.",lic:"Uso pessoal; sem contrato nem SLA.",v:"Só conferir / protótipo e ativos fora do Brasil. Não usar em produção.",u:"https://brapi.dev/blog/brapi-vs-yahoo-finance-api-comparativo-completo"},
+{n:"Fundamentus",p:"check",t:"Portal gratuito de fundamentos",d:"Screener com P/L, P/VP, PSR, DY, EV/EBITDA, margens, ROIC, ROE, liquidez, dívida",api:"Sem API oficial; acesso programático só por scraping, com 403 para user-agent padrão em teste de out/2026.",lic:"Sem permissão de ingestão.",v:"Só conferir manualmente; não raspar para alimentar o VFI.",u:"https://brapi.dev/blog/fundamentus-api-alternativa-dados-fundamentalistas"},
+{n:"Status Invest",p:"check",t:"Plataforma web",d:"Ações, FIIs, BDRs, ETFs, Tesouro e fundos",api:"Sem API REST pública. Termos de scraping não localizados — não assumir permissão.",lic:"A confirmar.",v:"Só conferir.",u:"https://usebolsai.com/blog/5-alternativas-fundamentus-api-fundamentos-b3-2026"},
+{n:"Investidor10",p:"check",t:"Plataforma web/app",d:"Ações, FIIs, ETFs, BDRs, EUA, REITs, cripto; P/L, P/VP, DY, ROE",api:"Sem API pública/documentada; termos limitam a uso pessoal e não comercial. PRO ≈ R$ 238,80/ano promocional.",lic:"Uso pessoal/não comercial.",v:"Só conferir.",u:"https://brapi.dev/blog/investidor10-api-alternativa-dados-acoes"},
+{n:"Funds Explorer",p:"check",t:"Agregadora web de FIIs",d:"731+ FIIs, Fiagros, Fiinfras, rankings, DY, comparador, simulador, IFIX",api:"Nenhuma API pública localizada.",lic:"Sem licença de ingestão.",v:"Só conferir; primária de FII continua CVM + COTAHIST.",u:"https://fiis.com.br/noticias/kncr11-x-cpts11-veja-dividendos-p-vp-e-diferencas-entre-os-fundos-imobiliarios/"},
+{n:"Google Finance",p:"check",t:"Portal de consulta",d:"Cotações e gráficos globais",api:"Sem API.",lic:"Consulta apenas.",v:"Só conferir.",u:"https://www.itechguides.com/how-to-scrape-tradingview-data-with-an-api-and-what-to-use-instead/"},
+{n:"Investing.com",p:"check",t:"Agregadora global",d:"Cotações, calendário, widgets para webmasters",api:"Sem API pública por contratos com provedores; só widgets gratuitos com termos próprios. InvestingPro é pago.",lic:"Não raspar.",v:"Só conferir.",u:"https://pro.investing-support.com/hc/en-us/articles/4408847632017-Do-You-Offer-API-Access-at-Investing-com"},
+{n:"TradingView",p:"check",t:"Gráficos e comunidade",d:"Gráficos; Datafeed API liga os gráficos a um feed próprio/licenciado",api:"Sem API pública de dados; termos proíbem coleta automatizada; uso display-only pessoal/interno.",lic:"Scraping proibido.",v:"Só conferir (gráficos); nunca fonte de dados.",u:"https://www.itechguides.com/how-to-scrape-tradingview-data-with-an-api-and-what-to-use-instead/"},
+{n:"ANBIMA Feed (API)",p:"no",t:"Primária de precificação (pago)",d:"Curvas ETTJ, debêntures (taxa/PU/duration/Z-spread), IMA/IDA/IHFA/IDkA, VNA, CRI/CRA",api:"OAuth2, sandbox com dados fictícios. Grátis p/ associados; Usuário Final R$ 686,50–1.830,66/mês por produto, sem distribuição; Distribuição muito mais cara (ex.: Debêntures R$ 13.729,98/mês + variável).",lic:"Contrato por pacote; sem licença aberta.",v:"Não usar no modelo gratuito; orçar se o VFI monetizar.",u:"https://feed.anbima.com.br/anbima-feed/"},
+{n:"Alpha Vantage",p:"no",t:"Agregadora global (foco EUA)",d:"Séries de ações e câmbio globais",api:"Free: 25 req/dia. Premium a partir de US$ 49,99/mês.",lic:"Restrições de exibição/redistribuição.",v:"Não usar para BR.",u:"https://cors.dev/guides/free-stock-api"},
+{n:"Twelve Data",p:"no",t:"Agregadora global (foco EUA)",d:"Ações EUA, ETFs, forex, cripto em tempo real",api:"Free: 8 créditos/min, 800/dia — uso interno, não-display, sem licença comercial/exibição. Grow US$ 29/mês.",lic:"Free não licenciado para exibição.",v:"Não usar para BR.",u:"https://cors.dev/guides/free-stock-api"},
+{n:"Financial Modeling Prep",p:"no",t:"Agregadora global (foco EUA)",d:"Fundamentos e preços fim de dia",api:"Free: 250 chamadas/dia, 5 anos de histórico, símbolos limitados. Starter US$ 19–29/mês; exibição exige licença separada.",lic:"Licenciamento separado p/ exibir.",v:"Não usar para BR.",u:"https://www.stashgamma.com/stock-market-api-comparison"},
+{n:"Polygon.io / Massive",p:"no",t:"Agregadora global (foco EUA)",d:"Preços fim de dia; tempo real no plano Advanced",api:"Free: 5 chamadas/min, 2 anos de histórico. Starter US$ 29/mês; Advanced US$ 199/mês. Uso individual/não-profissional.",lic:"Planos individuais.",v:"Não usar para BR.",u:"https://www.stashgamma.com/stock-market-api-comparison"},
+{n:"Economatica",p:"no",t:"Institucional (desde 1986)",d:"Terminal, Excel, base América Latina; nova Brazil Market Data API (Notícias, Fundamentos, Fundos, Renda Fixa)",api:"Preço sob consulta, estimado R$ 2.000–10.000+/mês; API nova sem preço público. Kento: R$ 199–499/mês.",lic:"Contrato institucional.",v:"Não usar no modelo gratuito.",u:"https://www.economatica.com/apis"},
+{n:"Quantum Axis",p:"no",t:"Institucional BR",d:"Fundos, ações, renda fixa, ETFs, derivativos, FIDCs, offshore; API robusta",api:"Preço não publicado — proposta sob medida.",lic:"Contrato institucional.",v:"Não usar no modelo gratuito.",u:"https://quantumfinance.com.br/solucao/quantum-axis/"},
+{n:"Morningstar",p:"no",t:"Referência global de fundos",d:"Ratings de fundos, X-Ray",api:"Direct Web Services só por licença, sem preço público, sem free tier, sem cadastro self-service.",lic:"Licença.",v:"Não usar.",u:"https://fundfactsapi.com/morningstar-api-alternative"},
+{n:"Bloomberg Terminal",p:"no",t:"Terminal profissional",d:"Dados globais, BLPAPI/B-PIPE/Data License corporativos",api:"Sem preço publicado; estimativas US$ 24.000–32.000 por usuário/ano. Sem free tier.",lic:"Contrato corporativo.",v:"Não usar — só benchmark editorial.",u:"https://brapi.dev/blog/alternativa-bloomberg-terminal-dados-bolsa-brasileira"},
+{n:"Refinitiv / LSEG Workspace",p:"no",t:"Terminal profissional",d:"Dados globais, API/feed à parte",api:"Sem preço público; terceiros citam ≈ US$ 22.000/assento/ano (reduzida ≈ US$ 3.600–4.200); trial de 30 dias.",lic:"Contrato anual por assento.",v:"Não usar — só benchmark editorial.",u:"https://marketintelligencetools.com/reviews/lseg/"}
+];
+var PL={now:["Usar agora","t-now"],fb:["Fallback","t-fb"],check:["Só conferir","t-check"],no:["Não usar","t-no"]};
+var grid=document.getElementById('srcGrid'),q=document.getElementById('q'),count=document.getElementById('count'),empty=document.getElementById('empty'),filter='all';
+function render(){
+  var term=q.value.trim().toLowerCase(),shown=0;grid.innerHTML='';
+  SRC.forEach(function(s){
+    if(filter!=='all'&&s.p!==filter)return;
+    var hay=(s.n+' '+s.t+' '+s.d+' '+s.api+' '+s.v).toLowerCase();
+    if(term&&hay.indexOf(term)===-1)return;
+    shown++;
+    var el=document.createElement('article');el.className='card src';
+    el.innerHTML='<div><span class="tag '+PL[s.p][1]+'">'+PL[s.p][0]+'</span></div><h3>'+s.n+'</h3><p class="meta">'+s.t+'</p><p><strong>Cobre:</strong> '+s.d+'</p><p><strong>Veredito:</strong> '+s.v+'</p><details><summary>API, limites e licença</summary><p><strong>API/acesso:</strong> '+s.api+'</p><p><strong>Licença/citação:</strong> '+s.lic+'</p></details><p><a href="'+s.u+'" target="_blank" rel="noopener">Fonte / documentação ↗</a></p>';
+    grid.appendChild(el);
+  });
+  count.textContent=shown+' de '+SRC.length+' fontes';
+  empty.hidden=shown>0;
+}
+q.addEventListener('input',render);
+document.getElementById('filters').addEventListener('click',function(e){
+  var b=e.target.closest('[data-f]');if(!b)return;filter=b.getAttribute('data-f');
+  Array.prototype.forEach.call(this.children,function(c){if(c.hasAttribute&&c.hasAttribute('data-f'))c.setAttribute('aria-pressed',c===b?'true':'false')});
+  render();
+});
+render();
+
+var EP=[
+["SGS — meta Selic (432), últimos 5","https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/5?formato=json","13,75% em 23–27/01/2027 (meta publicada para frente)."],
+["SGS — CDI mensal (4391), últimos 3","https://api.bcb.gov.br/dados/serie/bcdata.sgs.4391/dados/ultimos/3?formato=json","Dez/2026 parcial 0,41%; nov 0,97%; out 1,07%."],
+["Olinda PTAX — 5 boletins do dia","https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='12-10-2026'&$format=json","Abertura + 3 Intermediários + Fechamento PTAX de 10/12/2026."],
+["Olinda PTAX — só fechamento","https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarDia(dataCotacao=@dataCotacao)?@dataCotacao='12-10-2026'&$format=json","Compra 5,73380 / venda 5,73440 em 10/12/2026 13:06:31."],
+["Olinda Focus — expectativas mensais","https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativaMercadoMensais?$top=3&$orderby=Data%20desc&$format=json","IPCA, mediana 0,31 p/ 11/2028. Filtrar baseCalculo para não duplicar."],
+["IBGE SIDRA 1737 — IPCA mensal","https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%203","Set/2026 0,82; out 0,14; nov 0,36 — bate com SGS 433."],
+["Tesouro Transparente — catálogo CKAN","https://www.tesourotransparente.gov.br/ckan/api/3/action/package_show?id=taxas-dos-titulos-ofertados-pelo-tesouro-direto","Licença ODbL; CSV PrecoTaxaTesouroDireto.csv, atualização diária."],
+["CVM — cadastro de fundos (fi-cad)","https://dados.cvm.gov.br/dataset/fi-cad","ZIP registro_fundo_classe.zip; atualização ter–sáb 08:00; ODbL."]
+];
+var epGrid=document.getElementById('epGrid');
+EP.forEach(function(e){
+  var el=document.createElement('div');el.className='card';
+  el.innerHTML='<h3>'+e[0]+'</h3><div class="codeblock"><code></code></div><p>'+e[2]+'</p>';
+  el.querySelector('code').textContent=e[1];
+  var b=document.createElement('button');b.className='copybtn';b.textContent='Copiar endpoint';
+  b.onclick=function(){
+    var done=function(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar endpoint'},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e[1]).then(done,done)}else{done()}
+  };
+  el.appendChild(b);epGrid.appendChild(el);
+});
+
+var SGS=[
+["Meta Selic (Copom, % a.a.)","432","13,75% em 23–27/01/2027 (publicada para frente)"],
+["Selic diária (% a.d.)","11","0,050788% em 08–10/12/2026"],
+["CDI diário","12","Padrão documentado (não testado ao vivo)"],
+["CDI anualizado 252 d.u.","4389","Documentado"],
+["CDI acumulado no mês","4391","Dez/2026 parcial 0,41%; nov 0,97%; out 1,07%"],
+["Selic acumulada no mês","4390","Documentado"],
+["IPCA variação mensal","433","Set 0,82%; out 0,14%; nov 0,36%"],
+["IPCA acumulado 12 meses","13522","Documentado"],
+["INPC mensal","188","Documentado"],
+["IGP-M mensal (FGV)","189","Documentado"],
+["IGP-DI mensal (FGV)","190","Set 1,50%; out 1,15%; nov 1,70%"],
+["TR","226","10/12/2026: 0,1440% (dataFim 10/01/2027)"],
+["Poupança — rendimento do período","195","10/12/2026: 0,6447% (dataFim 10/01/2027)"],
+["IPCA-15","7478","Documentado"],
+["TBF","253","Documentado"]
+];
+document.getElementById('sgsBody').innerHTML=SGS.map(function(r){
+  return '<tr><td data-l="Série">'+r[0]+'</td><td data-l="Código"><code>'+r[1]+'</code></td><td data-l="Ao vivo">'+r[2]+'</td></tr>';
+}).join('');
+</script>
+</body>
+</html>
