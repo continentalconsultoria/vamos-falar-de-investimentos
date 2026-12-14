@@ -1,6 +1,6 @@
 {
   "portal": "VFI - Vamos Falar de Investimentos",
-  "fetchedAt": "2026-12-13T00:38:32.738593-03:00",
+  "fetchedAt": "2026-12-13T23:59:43.536867-03:00",
   "dataReferencia": "13/12/2026",
   "geradoPor": "scripts/fetch_data.py (GitHub Actions, 1x ao dia)",
   "licencas": "BCB, CVM e Tesouro: ODbL (atribuicao + share-alike para base derivada). Yahoo Finance: apenas fallback, sem API oficial.",
@@ -314,6 +314,16 @@
       },
       {
         "Tipo Titulo": "Tesouro Selic",
+        "Data Vencimento": "01/03/2029",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "0,05",
+        "Taxa Venda Manha": "0,06",
+        "PU Compra Manha": "20476,77",
+        "PU Venda Manha": "20461,75",
+        "PU Base Manha": "20461,75"
+      },
+      {
+        "Tipo Titulo": "Tesouro Selic",
         "Data Vencimento": "01/03/2031",
         "Data Base": "11/12/2026",
         "Taxa Compra Manha": "0,11",
@@ -333,16 +343,6 @@
         "PU Base Manha": "20476,89"
       },
       {
-        "Tipo Titulo": "Tesouro Selic",
-        "Data Vencimento": "01/03/2029",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "0,05",
-        "Taxa Venda Manha": "0,06",
-        "PU Compra Manha": "20476,77",
-        "PU Venda Manha": "20461,75",
-        "PU Base Manha": "20461,75"
-      },
-      {
         "Tipo Titulo": "Tesouro Prefixado",
         "Data Vencimento": "01/01/2028",
         "Data Base": "11/12/2026",
@@ -351,6 +351,16 @@
         "PU Compra Manha": "874,54",
         "PU Venda Manha": "873,13",
         "PU Base Manha": "873,13"
+      },
+      {
+        "Tipo Titulo": "Tesouro Prefixado",
+        "Data Vencimento": "01/01/2032",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "14,36",
+        "Taxa Venda Manha": "14,48",
+        "PU Compra Manha": "509,88",
+        "PU Venda Manha": "506,93",
+        "PU Base Manha": "506,93"
       },
       {
         "Tipo Titulo": "Tesouro Prefixado",
@@ -383,24 +393,14 @@
         "PU Base Manha": "992,91"
       },
       {
-        "Tipo Titulo": "Tesouro Prefixado",
-        "Data Vencimento": "01/01/2032",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "14,36",
-        "Taxa Venda Manha": "14,48",
-        "PU Compra Manha": "509,88",
-        "PU Venda Manha": "506,93",
-        "PU Base Manha": "506,93"
-      },
-      {
         "Tipo Titulo": "Tesouro IPCA+ com Juros Semestrais",
-        "Data Vencimento": "15/05/2037",
+        "Data Vencimento": "15/08/2050",
         "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,34",
-        "Taxa Venda Manha": "7,46",
-        "PU Compra Manha": "4378,22",
-        "PU Venda Manha": "4337,99",
-        "PU Base Manha": "4337,99"
+        "Taxa Compra Manha": "7,19",
+        "Taxa Venda Manha": "7,31",
+        "PU Compra Manha": "4273,57",
+        "PU Venda Manha": "4214,33",
+        "PU Base Manha": "4214,33"
       },
       {
         "Tipo Titulo": "Tesouro IPCA+ com Juros Semestrais",
@@ -414,16 +414,6 @@
       },
       {
         "Tipo Titulo": "Tesouro IPCA+ com Juros Semestrais",
-        "Data Vencimento": "15/08/2060",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,19",
-        "Taxa Venda Manha": "7,31",
-        "PU Compra Manha": "4199,69",
-        "PU Venda Manha": "4135,38",
-        "PU Base Manha": "4135,38"
-      },
-      {
-        "Tipo Titulo": "Tesouro IPCA+ com Juros Semestrais",
         "Data Vencimento": "15/05/2035",
         "Data Base": "11/12/2026",
         "Taxa Compra Manha": "7,44",
@@ -434,6 +424,36 @@
       },
       {
         "Tipo Titulo": "Tesouro IPCA+ com Juros Semestrais",
+        "Data Vencimento": "15/05/2045",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,18",
+        "Taxa Venda Manha": "7,30",
+        "PU Compra Manha": "4272,59",
+        "PU Venda Manha": "4218,33",
+        "PU Base Manha": "4218,33"
+      },
+      {
+        "Tipo Titulo": "Tesouro IPCA+ com Juros Semestrais",
+        "Data Vencimento": "15/05/2037",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,34",
+        "Taxa Venda Manha": "7,46",
+        "PU Compra Manha": "4378,22",
+        "PU Venda Manha": "4337,99",
+        "PU Base Manha": "4337,99"
+      },
+      {
+        "Tipo Titulo": "Tesouro IPCA+ com Juros Semestrais",
+        "Data Vencimento": "15/08/2060",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,19",
+        "Taxa Venda Manha": "7,31",
+        "PU Compra Manha": "4199,69",
+        "PU Venda Manha": "4135,38",
+        "PU Base Manha": "4135,38"
+      },
+      {
+        "Tipo Titulo": "Tesouro IPCA+ com Juros Semestrais",
         "Data Vencimento": "15/08/2032",
         "Data Base": "11/12/2026",
         "Taxa Compra Manha": "7,48",
@@ -441,16 +461,6 @@
         "PU Compra Manha": "4577,88",
         "PU Venda Manha": "4550,76",
         "PU Base Manha": "4550,76"
-      },
-      {
-        "Tipo Titulo": "Tesouro IPCA+ com Juros Semestrais",
-        "Data Vencimento": "15/08/2050",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,19",
-        "Taxa Venda Manha": "7,31",
-        "PU Compra Manha": "4273,57",
-        "PU Venda Manha": "4214,33",
-        "PU Base Manha": "4214,33"
       },
       {
         "Tipo Titulo": "Tesouro IPCA+ com Juros Semestrais",
@@ -473,26 +483,6 @@
         "PU Base Manha": "4360,96"
       },
       {
-        "Tipo Titulo": "Tesouro IPCA+ com Juros Semestrais",
-        "Data Vencimento": "15/05/2045",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,18",
-        "Taxa Venda Manha": "7,30",
-        "PU Compra Manha": "4272,59",
-        "PU Venda Manha": "4218,33",
-        "PU Base Manha": "4218,33"
-      },
-      {
-        "Tipo Titulo": "Tesouro IPCA+",
-        "Data Vencimento": "15/05/2029",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,15",
-        "Taxa Venda Manha": "7,27",
-        "PU Compra Manha": "4060,06",
-        "PU Venda Manha": "4046,62",
-        "PU Base Manha": "4046,62"
-      },
-      {
         "Tipo Titulo": "Tesouro IPCA+",
         "Data Vencimento": "15/05/2045",
         "Data Base": "11/12/2026",
@@ -501,26 +491,6 @@
         "PU Compra Manha": "1362,21",
         "PU Venda Manha": "1333,72",
         "PU Base Manha": "1333,72"
-      },
-      {
-        "Tipo Titulo": "Tesouro IPCA+",
-        "Data Vencimento": "15/08/2040",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,16",
-        "Taxa Venda Manha": "7,28",
-        "PU Compra Manha": "1870,67",
-        "PU Venda Manha": "1841,25",
-        "PU Base Manha": "1841,25"
-      },
-      {
-        "Tipo Titulo": "Tesouro IPCA+",
-        "Data Vencimento": "15/08/2050",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,14",
-        "Taxa Venda Manha": "7,26",
-        "PU Compra Manha": "945,63",
-        "PU Venda Manha": "920,47",
-        "PU Base Manha": "920,47"
       },
       {
         "Tipo Titulo": "Tesouro IPCA+",
@@ -534,6 +504,16 @@
       },
       {
         "Tipo Titulo": "Tesouro IPCA+",
+        "Data Vencimento": "15/08/2040",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,16",
+        "Taxa Venda Manha": "7,28",
+        "PU Compra Manha": "1870,67",
+        "PU Venda Manha": "1841,25",
+        "PU Base Manha": "1841,25"
+      },
+      {
+        "Tipo Titulo": "Tesouro IPCA+",
         "Data Vencimento": "15/05/2035",
         "Data Base": "11/12/2026",
         "Taxa Compra Manha": "7,46",
@@ -541,6 +521,26 @@
         "PU Compra Manha": "2624,47",
         "PU Venda Manha": "2598,40",
         "PU Base Manha": "2598,40"
+      },
+      {
+        "Tipo Titulo": "Tesouro IPCA+",
+        "Data Vencimento": "15/05/2029",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,15",
+        "Taxa Venda Manha": "7,27",
+        "PU Compra Manha": "4060,06",
+        "PU Venda Manha": "4046,62",
+        "PU Base Manha": "4046,62"
+      },
+      {
+        "Tipo Titulo": "Tesouro IPCA+",
+        "Data Vencimento": "15/08/2050",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,14",
+        "Taxa Venda Manha": "7,26",
+        "PU Compra Manha": "945,63",
+        "PU Venda Manha": "920,47",
+        "PU Base Manha": "920,47"
       },
       {
         "Tipo Titulo": "Tesouro IGPM+ com Juros Semestrais",
@@ -554,16 +554,6 @@
       },
       {
         "Tipo Titulo": "Tesouro Prefixado com Juros Semestrais",
-        "Data Vencimento": "01/01/2027",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "13,62",
-        "Taxa Venda Manha": "13,74",
-        "PU Compra Manha": "1041,92",
-        "PU Venda Manha": "1041,33",
-        "PU Base Manha": "1041,33"
-      },
-      {
-        "Tipo Titulo": "Tesouro Prefixado com Juros Semestrais",
         "Data Vencimento": "01/01/2037",
         "Data Base": "11/12/2026",
         "Taxa Compra Manha": "14,48",
@@ -574,16 +564,6 @@
       },
       {
         "Tipo Titulo": "Tesouro Prefixado com Juros Semestrais",
-        "Data Vencimento": "01/01/2029",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "13,72",
-        "Taxa Venda Manha": "13,84",
-        "PU Compra Manha": "984,42",
-        "PU Venda Manha": "982,04",
-        "PU Base Manha": "982,04"
-      },
-      {
-        "Tipo Titulo": "Tesouro Prefixado com Juros Semestrais",
         "Data Vencimento": "01/01/2035",
         "Data Base": "11/12/2026",
         "Taxa Compra Manha": "14,52",
@@ -591,6 +571,16 @@
         "PU Compra Manha": "845,67",
         "PU Venda Manha": "840,68",
         "PU Base Manha": "840,68"
+      },
+      {
+        "Tipo Titulo": "Tesouro Prefixado com Juros Semestrais",
+        "Data Vencimento": "01/01/2029",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "13,72",
+        "Taxa Venda Manha": "13,84",
+        "PU Compra Manha": "984,42",
+        "PU Venda Manha": "982,04",
+        "PU Base Manha": "982,04"
       },
       {
         "Tipo Titulo": "Tesouro Prefixado com Juros Semestrais",
@@ -613,64 +603,14 @@
         "PU Base Manha": "874,80"
       },
       {
-        "Tipo Titulo": "Tesouro Renda+ Aposentadoria Extra",
-        "Data Vencimento": "15/12/2074",
+        "Tipo Titulo": "Tesouro Prefixado com Juros Semestrais",
+        "Data Vencimento": "01/01/2027",
         "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,15",
-        "Taxa Venda Manha": "7,27",
-        "PU Compra Manha": "380,01",
-        "PU Venda Manha": "364,93",
-        "PU Base Manha": "364,93"
-      },
-      {
-        "Tipo Titulo": "Tesouro Renda+ Aposentadoria Extra",
-        "Data Vencimento": "15/12/2064",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,13",
-        "Taxa Venda Manha": "7,25",
-        "PU Compra Manha": "758,56",
-        "PU Venda Manha": "736,61",
-        "PU Base Manha": "736,61"
-      },
-      {
-        "Tipo Titulo": "Tesouro Renda+ Aposentadoria Extra",
-        "Data Vencimento": "15/12/2054",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,18",
-        "Taxa Venda Manha": "7,30",
-        "PU Compra Manha": "1493,01",
-        "PU Venda Manha": "1466,07",
-        "PU Base Manha": "1466,07"
-      },
-      {
-        "Tipo Titulo": "Tesouro Renda+ Aposentadoria Extra",
-        "Data Vencimento": "15/12/2069",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,14",
-        "Taxa Venda Manha": "7,26",
-        "PU Compra Manha": "537,15",
-        "PU Venda Manha": "518,72",
-        "PU Base Manha": "518,72"
-      },
-      {
-        "Tipo Titulo": "Tesouro Renda+ Aposentadoria Extra",
-        "Data Vencimento": "15/12/2079",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,17",
-        "Taxa Venda Manha": "7,29",
-        "PU Compra Manha": "267,55",
-        "PU Venda Manha": "255,52",
-        "PU Base Manha": "255,52"
-      },
-      {
-        "Tipo Titulo": "Tesouro Renda+ Aposentadoria Extra",
-        "Data Vencimento": "15/12/2059",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,13",
-        "Taxa Venda Manha": "7,25",
-        "PU Compra Manha": "1068,01",
-        "PU Venda Manha": "1042,89",
-        "PU Base Manha": "1042,89"
+        "Taxa Compra Manha": "13,62",
+        "Taxa Venda Manha": "13,74",
+        "PU Compra Manha": "1041,92",
+        "PU Venda Manha": "1041,33",
+        "PU Base Manha": "1041,33"
       },
       {
         "Tipo Titulo": "Tesouro Renda+ Aposentadoria Extra",
@@ -693,164 +633,64 @@
         "PU Base Manha": "2066,32"
       },
       {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2032",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,35",
-        "Taxa Venda Manha": "7,47",
-        "PU Compra Manha": "3750,87",
-        "PU Venda Manha": "3734,35",
-        "PU Base Manha": "3734,35"
-      },
-      {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2042",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,18",
-        "Taxa Venda Manha": "7,30",
-        "PU Compra Manha": "1892,43",
-        "PU Venda Manha": "1863,25",
-        "PU Base Manha": "1863,25"
-      },
-      {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2038",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,38",
-        "Taxa Venda Manha": "7,50",
-        "PU Compra Manha": "2450,32",
-        "PU Venda Manha": "2423,33",
-        "PU Base Manha": "2423,33"
-      },
-      {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2033",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,44",
-        "Taxa Venda Manha": "7,56",
-        "PU Compra Manha": "3482,78",
-        "PU Venda Manha": "3463,61",
-        "PU Base Manha": "3463,61"
-      },
-      {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2043",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,16",
-        "Taxa Venda Manha": "7,28",
-        "PU Compra Manha": "1770,82",
-        "PU Venda Manha": "1741,56",
-        "PU Base Manha": "1741,56"
-      },
-      {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2047",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,12",
-        "Taxa Venda Manha": "7,24",
-        "PU Compra Manha": "1354,42",
-        "PU Venda Manha": "1326,12",
-        "PU Base Manha": "1326,12"
-      },
-      {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2048",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,12",
-        "Taxa Venda Manha": "7,24",
-        "PU Compra Manha": "1265,08",
-        "PU Venda Manha": "1237,27",
-        "PU Base Manha": "1237,27"
-      },
-      {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2045",
+        "Tipo Titulo": "Tesouro Renda+ Aposentadoria Extra",
+        "Data Vencimento": "15/12/2059",
         "Data Base": "11/12/2026",
         "Taxa Compra Manha": "7,13",
         "Taxa Venda Manha": "7,25",
-        "PU Compra Manha": "1550,25",
-        "PU Venda Manha": "1521,23",
-        "PU Base Manha": "1521,23"
+        "PU Compra Manha": "1068,01",
+        "PU Venda Manha": "1042,89",
+        "PU Base Manha": "1042,89"
       },
       {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2044",
+        "Tipo Titulo": "Tesouro Renda+ Aposentadoria Extra",
+        "Data Vencimento": "15/12/2054",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,18",
+        "Taxa Venda Manha": "7,30",
+        "PU Compra Manha": "1493,01",
+        "PU Venda Manha": "1466,07",
+        "PU Base Manha": "1466,07"
+      },
+      {
+        "Tipo Titulo": "Tesouro Renda+ Aposentadoria Extra",
+        "Data Vencimento": "15/12/2064",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,13",
+        "Taxa Venda Manha": "7,25",
+        "PU Compra Manha": "758,56",
+        "PU Venda Manha": "736,61",
+        "PU Base Manha": "736,61"
+      },
+      {
+        "Tipo Titulo": "Tesouro Renda+ Aposentadoria Extra",
+        "Data Vencimento": "15/12/2079",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,17",
+        "Taxa Venda Manha": "7,29",
+        "PU Compra Manha": "267,55",
+        "PU Venda Manha": "255,52",
+        "PU Base Manha": "255,52"
+      },
+      {
+        "Tipo Titulo": "Tesouro Renda+ Aposentadoria Extra",
+        "Data Vencimento": "15/12/2069",
         "Data Base": "11/12/2026",
         "Taxa Compra Manha": "7,14",
         "Taxa Venda Manha": "7,26",
-        "PU Compra Manha": "1657,76",
-        "PU Venda Manha": "1628,54",
-        "PU Base Manha": "1628,54"
+        "PU Compra Manha": "537,15",
+        "PU Venda Manha": "518,72",
+        "PU Base Manha": "518,72"
       },
       {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2039",
+        "Tipo Titulo": "Tesouro Renda+ Aposentadoria Extra",
+        "Data Vencimento": "15/12/2074",
         "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,32",
-        "Taxa Venda Manha": "7,44",
-        "PU Compra Manha": "2296,50",
-        "PU Venda Manha": "2268,67",
-        "PU Base Manha": "2268,67"
-      },
-      {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2040",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,27",
-        "Taxa Venda Manha": "7,39",
-        "PU Compra Manha": "2151,96",
-        "PU Venda Manha": "2123,52",
-        "PU Base Manha": "2123,52"
-      },
-      {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2041",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,22",
-        "Taxa Venda Manha": "7,34",
-        "PU Compra Manha": "2018,33",
-        "PU Venda Manha": "1989,43",
-        "PU Base Manha": "1989,43"
-      },
-      {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2035",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,49",
-        "Taxa Venda Manha": "7,61",
-        "PU Compra Manha": "3009,87",
-        "PU Venda Manha": "2986,66",
-        "PU Base Manha": "2986,66"
-      },
-      {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2030",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,01",
-        "Taxa Venda Manha": "7,13",
-        "PU Compra Manha": "3429,45",
-        "PU Venda Manha": "3420,01",
-        "PU Base Manha": "3420,01"
-      },
-      {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2036",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,47",
-        "Taxa Venda Manha": "7,59",
-        "PU Compra Manha": "2805,03",
-        "PU Venda Manha": "2780,30",
-        "PU Base Manha": "2780,30"
-      },
-      {
-        "Tipo Titulo": "Tesouro Educa+",
-        "Data Vencimento": "15/12/2046",
-        "Data Base": "11/12/2026",
-        "Taxa Compra Manha": "7,12",
-        "Taxa Venda Manha": "7,24",
-        "PU Compra Manha": "1450,07",
-        "PU Venda Manha": "1421,35",
-        "PU Base Manha": "1421,35"
+        "Taxa Compra Manha": "7,15",
+        "Taxa Venda Manha": "7,27",
+        "PU Compra Manha": "380,01",
+        "PU Venda Manha": "364,93",
+        "PU Base Manha": "364,93"
       },
       {
         "Tipo Titulo": "Tesouro Educa+",
@@ -864,6 +704,96 @@
       },
       {
         "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2048",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,12",
+        "Taxa Venda Manha": "7,24",
+        "PU Compra Manha": "1265,08",
+        "PU Venda Manha": "1237,27",
+        "PU Base Manha": "1237,27"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2036",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,47",
+        "Taxa Venda Manha": "7,59",
+        "PU Compra Manha": "2805,03",
+        "PU Venda Manha": "2780,30",
+        "PU Base Manha": "2780,30"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2030",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,01",
+        "Taxa Venda Manha": "7,13",
+        "PU Compra Manha": "3429,45",
+        "PU Venda Manha": "3420,01",
+        "PU Base Manha": "3420,01"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2045",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,13",
+        "Taxa Venda Manha": "7,25",
+        "PU Compra Manha": "1550,25",
+        "PU Venda Manha": "1521,23",
+        "PU Base Manha": "1521,23"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2040",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,27",
+        "Taxa Venda Manha": "7,39",
+        "PU Compra Manha": "2151,96",
+        "PU Venda Manha": "2123,52",
+        "PU Base Manha": "2123,52"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2038",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,38",
+        "Taxa Venda Manha": "7,50",
+        "PU Compra Manha": "2450,32",
+        "PU Venda Manha": "2423,33",
+        "PU Base Manha": "2423,33"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2046",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,12",
+        "Taxa Venda Manha": "7,24",
+        "PU Compra Manha": "1450,07",
+        "PU Venda Manha": "1421,35",
+        "PU Base Manha": "1421,35"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2033",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,44",
+        "Taxa Venda Manha": "7,56",
+        "PU Compra Manha": "3482,78",
+        "PU Venda Manha": "3463,61",
+        "PU Base Manha": "3463,61"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2032",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,35",
+        "Taxa Venda Manha": "7,47",
+        "PU Compra Manha": "3750,87",
+        "PU Venda Manha": "3734,35",
+        "PU Base Manha": "3734,35"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
         "Data Vencimento": "15/12/2031",
         "Data Base": "11/12/2026",
         "Taxa Compra Manha": "7,16",
@@ -874,6 +804,36 @@
       },
       {
         "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2041",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,22",
+        "Taxa Venda Manha": "7,34",
+        "PU Compra Manha": "2018,33",
+        "PU Venda Manha": "1989,43",
+        "PU Base Manha": "1989,43"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2047",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,12",
+        "Taxa Venda Manha": "7,24",
+        "PU Compra Manha": "1354,42",
+        "PU Venda Manha": "1326,12",
+        "PU Base Manha": "1326,12"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2042",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,18",
+        "Taxa Venda Manha": "7,30",
+        "PU Compra Manha": "1892,43",
+        "PU Venda Manha": "1863,25",
+        "PU Base Manha": "1863,25"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
         "Data Vencimento": "15/12/2034",
         "Data Base": "11/12/2026",
         "Taxa Compra Manha": "7,48",
@@ -881,6 +841,46 @@
         "PU Compra Manha": "3235,95",
         "PU Venda Manha": "3214,56",
         "PU Base Manha": "3214,56"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2039",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,32",
+        "Taxa Venda Manha": "7,44",
+        "PU Compra Manha": "2296,50",
+        "PU Venda Manha": "2268,67",
+        "PU Base Manha": "2268,67"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2043",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,16",
+        "Taxa Venda Manha": "7,28",
+        "PU Compra Manha": "1770,82",
+        "PU Venda Manha": "1741,56",
+        "PU Base Manha": "1741,56"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2035",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,49",
+        "Taxa Venda Manha": "7,61",
+        "PU Compra Manha": "3009,87",
+        "PU Venda Manha": "2986,66",
+        "PU Base Manha": "2986,66"
+      },
+      {
+        "Tipo Titulo": "Tesouro Educa+",
+        "Data Vencimento": "15/12/2044",
+        "Data Base": "11/12/2026",
+        "Taxa Compra Manha": "7,14",
+        "Taxa Venda Manha": "7,26",
+        "PU Compra Manha": "1657,76",
+        "PU Venda Manha": "1628,54",
+        "PU Base Manha": "1628,54"
       }
     ],
     "nota": "Taxas e PUs indicativos da manha do pregao mais recente; nao e taxa de fechamento nem intraday."
@@ -900,10 +900,10 @@
     "BRL=X": {
       "nome": "Dolar (USD/BRL)",
       "unidade": "R$",
-      "valor": 5.7445,
-      "variacaoDiaPct": 0.77,
-      "fechamentoAnterior": 5.7006,
-      "dataReferencia": "11/12/2026",
+      "valor": 5.7448,
+      "variacaoDiaPct": 0.99,
+      "fechamentoAnterior": 5.6884,
+      "dataReferencia": "13/12/2026",
       "produtor": "Yahoo Finance (chart API)",
       "fonte": "Yahoo Finance - FALLBACK, sem API oficial; conferir com a B3/COTAHIST",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/BRL=X?range=5d&interval=1d"
@@ -922,10 +922,10 @@
     "GC=F": {
       "nome": "Ouro",
       "unidade": "US$/oz",
-      "valor": 3743.7,
-      "variacaoDiaPct": -1.09,
-      "fechamentoAnterior": 3784.8,
-      "dataReferencia": "11/12/2026",
+      "valor": 3737.2,
+      "variacaoDiaPct": -1.58,
+      "fechamentoAnterior": 3797.1,
+      "dataReferencia": "13/12/2026",
       "produtor": "Yahoo Finance (chart API)",
       "fonte": "Yahoo Finance - FALLBACK, sem API oficial; conferir com a B3/COTAHIST",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/GC=F?range=5d&interval=1d"
@@ -933,10 +933,10 @@
     "BZ=F": {
       "nome": "Petroleo Brent",
       "unidade": "US$/bbl",
-      "valor": 83.04,
-      "variacaoDiaPct": -7.62,
-      "fechamentoAnterior": 89.89,
-      "dataReferencia": "11/12/2026",
+      "valor": 83.61,
+      "variacaoDiaPct": -7.87,
+      "fechamentoAnterior": 90.75,
+      "dataReferencia": "13/12/2026",
       "produtor": "Yahoo Finance (chart API)",
       "fonte": "Yahoo Finance - FALLBACK, sem API oficial; conferir com a B3/COTAHIST",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/BZ=F?range=5d&interval=1d"
