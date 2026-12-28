@@ -1,7 +1,7 @@
 {
   "portal": "VFI - Vamos Falar de Investimentos",
-  "fetchedAt": "2026-12-27T14:39:39.465642-03:00",
-  "dataReferencia": "27/12/2026",
+  "fetchedAt": "2026-12-28T18:51:37.692759-03:00",
+  "dataReferencia": "28/12/2026",
   "geradoPor": "scripts/fetch_data.py (GitHub Actions, 1x ao dia)",
   "licencas": "BCB, CVM e Tesouro: ODbL (atribuicao + share-alike para base derivada). Yahoo Finance: apenas fallback, sem API oficial.",
   "sgs": {
@@ -22,7 +22,7 @@
       "serie": "SGS 11",
       "unidade": "% a.d.",
       "valor": 0.050788,
-      "dataReferencia": "24/12/2026",
+      "dataReferencia": "28/12/2026",
       "fonte": "BCB SGS",
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?formato=json"
     },
@@ -32,7 +32,7 @@
       "serie": "SGS 12",
       "unidade": "% a.d.",
       "valor": 0.050788,
-      "dataReferencia": "23/12/2026",
+      "dataReferencia": "24/12/2026",
       "fonte": "BCB SGS",
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json"
     },
@@ -42,7 +42,7 @@
       "serie": "SGS 4389",
       "unidade": "% a.a.",
       "valor": 13.65,
-      "dataReferencia": "23/12/2026",
+      "dataReferencia": "24/12/2026",
       "fonte": "BCB SGS",
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados?formato=json"
     },
@@ -51,7 +51,7 @@
       "produtor": "B3, via Banco Central (SGS)",
       "serie": "SGS 4391",
       "unidade": "% a.m.",
-      "valor": 0.87,
+      "valor": 0.92,
       "dataReferencia": "01/12/2026",
       "fonte": "BCB SGS",
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4391/dados?formato=json"
@@ -61,7 +61,7 @@
       "produtor": "Banco Central do Brasil, via SGS",
       "serie": "SGS 4390",
       "unidade": "% a.m.",
-      "valor": 0.92,
+      "valor": 0.97,
       "dataReferencia": "01/12/2026",
       "fonte": "BCB SGS",
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4390/dados?formato=json"
@@ -112,8 +112,8 @@
       "produtor": "Banco Central do Brasil, via SGS",
       "serie": "SGS 226",
       "unidade": "% a.m.",
-      "valor": 0.1686,
-      "dataReferencia": "23/12/2026",
+      "valor": 0.1392,
+      "dataReferencia": "24/12/2026",
       "fonte": "BCB SGS",
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.226/dados?formato=json"
     },
@@ -122,8 +122,8 @@
       "produtor": "Banco Central do Brasil, via SGS",
       "serie": "SGS 195",
       "unidade": "% a.m.",
-      "valor": 0.6694,
-      "dataReferencia": "23/12/2026",
+      "valor": 0.6399,
+      "dataReferencia": "24/12/2026",
       "fonte": "BCB SGS",
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.195/dados?formato=json"
     }
@@ -131,114 +131,126 @@
   "ptax": {
     "produtor": "Banco Central do Brasil (PTAX, via Olinda)",
     "moeda": "USD",
-    "dataReferencia": "24/12/2026",
+    "dataReferencia": "28/12/2026",
     "boletins": [
       {
         "tipoBoletim": "Abertura",
-        "cotacaoCompra": 5.6784,
-        "cotacaoVenda": 5.6791,
-        "dataHoraCotacao": "2026-12-24 10:07:40.137575"
+        "cotacaoCompra": 5.6671,
+        "cotacaoVenda": 5.6677,
+        "dataHoraCotacao": "2026-12-28 10:07:12.757465"
       },
       {
         "tipoBoletim": "Intermediário",
-        "cotacaoCompra": 5.676,
-        "cotacaoVenda": 5.6766,
-        "dataHoraCotacao": "2026-12-24 11:08:38.112799"
+        "cotacaoCompra": 5.6648,
+        "cotacaoVenda": 5.6654,
+        "dataHoraCotacao": "2026-12-28 11:09:14.462758"
+      },
+      {
+        "tipoBoletim": "Intermediário",
+        "cotacaoCompra": 5.672,
+        "cotacaoVenda": 5.6726,
+        "dataHoraCotacao": "2026-12-28 12:08:13.146257"
+      },
+      {
+        "tipoBoletim": "Intermediário",
+        "cotacaoCompra": 5.6701,
+        "cotacaoVenda": 5.6707,
+        "dataHoraCotacao": "2026-12-28 13:04:12.020407"
       },
       {
         "tipoBoletim": "Fechamento PTAX",
-        "cotacaoCompra": 5.6772,
-        "cotacaoVenda": 5.6779,
-        "dataHoraCotacao": "2026-12-24 11:08:38.123437"
+        "cotacaoCompra": 5.6685,
+        "cotacaoVenda": 5.6691,
+        "dataHoraCotacao": "2026-12-28 13:04:12.124766"
       }
     ],
     "fechamento": {
       "tipoBoletim": "Fechamento PTAX",
-      "cotacaoCompra": 5.6772,
-      "cotacaoVenda": 5.6779,
-      "dataHoraCotacao": "2026-12-24 11:08:38.123437"
+      "cotacaoCompra": 5.6685,
+      "cotacaoVenda": 5.6691,
+      "dataHoraCotacao": "2026-12-28 13:04:12.124766"
     },
     "fonte": "BCB Olinda - CotacaoMoedaDia (5 boletins)",
-    "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='12-24-2026'&$format=json",
+    "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='12-28-2026'&$format=json",
     "fechamentoConfirmado": {
-      "cotacaoCompra": 5.6772,
-      "cotacaoVenda": 5.6779,
-      "dataHoraCotacao": "2026-12-24 11:08:38.123437"
+      "cotacaoCompra": 5.6685,
+      "cotacaoVenda": 5.6691,
+      "dataHoraCotacao": "2026-12-28 13:04:12.124766"
     }
   },
   "focus": {
     "produtor": "Banco Central do Brasil (Boletim Focus, via Olinda)",
-    "dataPesquisa": "2026-12-18",
+    "dataPesquisa": "2026-12-24",
     "fonte": "BCB Olinda - ExpectativaMercadoMensais (baseCalculo eq 0)",
     "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativaMercadoMensais?$top=10&$orderby=Data%20desc&$filter=baseCalculo%20eq%200&$format=json",
     "expectativas": [
       {
         "indicador": "IPCA",
         "dataReferencia": "12/2028",
-        "media": 0.4455,
+        "media": 0.4537,
         "mediana": 0.473,
-        "numeroRespondentes": 107
+        "numeroRespondentes": 111
       },
       {
         "indicador": "IPCA Livres",
         "dataReferencia": "12/2028",
-        "media": 0.5932,
-        "mediana": 0.5857,
+        "media": 0.5859,
+        "mediana": 0.5814,
         "numeroRespondentes": 69
       },
       {
         "indicador": "IPCA Serviços",
         "dataReferencia": "12/2028",
-        "media": 0.6088,
-        "mediana": 0.6082,
-        "numeroRespondentes": 66
+        "media": 0.6266,
+        "mediana": 0.6,
+        "numeroRespondentes": 67
       },
       {
         "indicador": "IPCA Bens industrializados",
         "dataReferencia": "12/2028",
-        "media": 0.352,
-        "mediana": 0.3752,
-        "numeroRespondentes": 64
+        "media": 0.362,
+        "mediana": 0.3844,
+        "numeroRespondentes": 65
       },
       {
         "indicador": "IPCA Alimentação no domicílio",
         "dataReferencia": "12/2028",
-        "media": 0.5326,
-        "mediana": 0.65,
-        "numeroRespondentes": 64
+        "media": 0.5856,
+        "mediana": 0.659,
+        "numeroRespondentes": 65
       },
       {
         "indicador": "IPCA Administrados",
         "dataReferencia": "12/2028",
-        "media": 0.2675,
+        "media": 0.2426,
         "mediana": 0.25,
-        "numeroRespondentes": 70
+        "numeroRespondentes": 71
       },
       {
         "indicador": "IPCA",
         "dataReferencia": "11/2028",
-        "media": 0.3135,
+        "media": 0.3138,
         "mediana": 0.3118,
-        "numeroRespondentes": 113
+        "numeroRespondentes": 116
       },
       {
         "indicador": "Câmbio",
         "dataReferencia": "11/2028",
-        "media": 5.6146,
+        "media": 5.6105,
         "mediana": 5.6,
-        "numeroRespondentes": 80
+        "numeroRespondentes": 87
       },
       {
         "indicador": "IPCA Livres",
         "dataReferencia": "11/2028",
-        "media": 0.3472,
+        "media": 0.3404,
         "mediana": 0.33,
-        "numeroRespondentes": 72
+        "numeroRespondentes": 71
       },
       {
         "indicador": "IPCA Serviços",
         "dataReferencia": "11/2028",
-        "media": 0.3864,
+        "media": 0.3826,
         "mediana": 0.4,
         "numeroRespondentes": 70
       }
@@ -877,10 +889,10 @@
     "^BVSP": {
       "nome": "Ibovespa",
       "unidade": "pts",
-      "valor": 166987.44,
-      "variacaoDiaPct": 2.06,
-      "fechamentoAnterior": 163610.0,
-      "dataReferencia": "23/12/2026",
+      "valor": 166996.88,
+      "variacaoDiaPct": 1.19,
+      "fechamentoAnterior": 165026.0,
+      "dataReferencia": "28/12/2026",
       "produtor": "Yahoo Finance (chart API)",
       "fonte": "Yahoo Finance - FALLBACK, sem API oficial; conferir com a B3/COTAHIST",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/^BVSP?range=5d&interval=1d"
@@ -888,10 +900,10 @@
     "BRL=X": {
       "nome": "Dolar (USD/BRL)",
       "unidade": "R$",
-      "valor": 5.6487,
-      "variacaoDiaPct": -0.48,
-      "fechamentoAnterior": 5.6761,
-      "dataReferencia": "27/12/2026",
+      "valor": 5.6805,
+      "variacaoDiaPct": 0.71,
+      "fechamentoAnterior": 5.6404,
+      "dataReferencia": "28/12/2026",
       "produtor": "Yahoo Finance (chart API)",
       "fonte": "Yahoo Finance - FALLBACK, sem API oficial; conferir com a B3/COTAHIST",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/BRL=X?range=5d&interval=1d"
@@ -899,10 +911,10 @@
     "^GSPC": {
       "nome": "S&P 500",
       "unidade": "pts",
-      "valor": 7430.93,
-      "variacaoDiaPct": 3.26,
-      "fechamentoAnterior": 7196.6,
-      "dataReferencia": "24/12/2026",
+      "valor": 7418.97,
+      "variacaoDiaPct": 1.61,
+      "fechamentoAnterior": 7301.33,
+      "dataReferencia": "28/12/2026",
       "produtor": "Yahoo Finance (chart API)",
       "fonte": "Yahoo Finance - FALLBACK, sem API oficial; conferir com a B3/COTAHIST",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/^GSPC?range=5d&interval=1d"
@@ -910,10 +922,10 @@
     "GC=F": {
       "nome": "Ouro",
       "unidade": "US$/oz",
-      "valor": 3651.5,
-      "variacaoDiaPct": 0.43,
-      "fechamentoAnterior": 3635.9,
-      "dataReferencia": "24/12/2026",
+      "valor": 3606.2,
+      "variacaoDiaPct": -0.03,
+      "fechamentoAnterior": 3607.3,
+      "dataReferencia": "28/12/2026",
       "produtor": "Yahoo Finance (chart API)",
       "fonte": "Yahoo Finance - FALLBACK, sem API oficial; conferir com a B3/COTAHIST",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/GC=F?range=5d&interval=1d"
@@ -921,10 +933,10 @@
     "BZ=F": {
       "nome": "Petroleo Brent",
       "unidade": "US$/bbl",
-      "valor": 87.94,
-      "variacaoDiaPct": -2.95,
-      "fechamentoAnterior": 90.61,
-      "dataReferencia": "24/12/2026",
+      "valor": 88.07,
+      "variacaoDiaPct": -6.21,
+      "fechamentoAnterior": 93.9,
+      "dataReferencia": "28/12/2026",
       "produtor": "Yahoo Finance (chart API)",
       "fonte": "Yahoo Finance - FALLBACK, sem API oficial; conferir com a B3/COTAHIST",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/BZ=F?range=5d&interval=1d"
